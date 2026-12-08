@@ -1,0 +1,18 @@
+{
+  "unitId": "g6-u1",
+  "title": "Unit 1 职业、出行与计划",
+  "words": [
+    { "id": "g6-doctor", "word": "doctor", "phonetic": "/ˈdɒktər/", "pos": "n.", "zh": "医生", "example": "The doctor helps sick people.", "audioUrl": "/audio/k12/doctor.mp3" },
+    { "id": "g6-pilot", "word": "pilot", "phonetic": "/ˈpaɪlət/", "pos": "n.", "zh": "飞行员", "example": "He wants to be a pilot.", "audioUrl": "/audio/k12/pilot.mp3" },
+    { "id": "g6-scientist", "word": "scientist", "phonetic": "/ˈsaɪəntɪst/", "pos": "n.", "zh": "科学家", "example": "The scientist works in a lab.", "audioUrl": "/audio/k12/scientist.mp3" },
+    { "id": "g6-hospital", "word": "hospital", "phonetic": "/ˈhɒspɪtl/", "pos": "n.", "zh": "医院", "example": "Turn left at the hospital.", "audioUrl": "/audio/k12/hospital.mp3" },
+    { "id": "g6-museum", "word": "museum", "phonetic": "/mjuˈziːəm/", "pos": "n.", "zh": "博物馆", "example": "We saw dinosaurs at the museum.", "audioUrl": "/audio/k12/museum.mp3" },
+    { "id": "g6-subway", "word": "subway", "phonetic": "/ˈsʌbweɪ/", "pos": "n.", "zh": "地铁", "example": "I go there by subway.", "audioUrl": "/audio/k12/subway.mp3" },
+    { "id": "g6-traffic", "word": "traffic", "phonetic": "/ˈtræfɪk/", "pos": "n.", "zh": "交通", "example": "Watch the traffic lights.", "audioUrl": "/audio/k12/traffic.mp3" },
+    { "id": "g6-tomorrow", "word": "tomorrow", "phonetic": "/təˈmɒrəʊ/", "pos": "adv./n.", "zh": "明天", "example": "We will travel tomorrow.", "audioUrl": "/audio/k12/tomorrow.mp3" },
+    { "id": "g6-yesterday", "word": "yesterday", "phonetic": "/ˈjestədeɪ/", "pos": "adv./n.", "zh": "昨天", "example": "I watched a film yesterday.", "audioUrl": "/audio/k12/yesterday.mp3" },
+    { "id": "g6-excited", "word": "excited", "phonetic": "/ɪkˈsaɪtɪd/", "pos": "adj.", "zh": "兴奋的", "example": "The kids are excited about the trip.", "audioUrl": "/audio/k12/excited.mp3" },
+    { "id": "g6-hobby", "word": "hobby", "phonetic": "/ˈhɒbi/", "pos": "n.", "zh": "业余爱好", "example": "Reading is my favorite hobby.", "audioUrl": "/audio/k12/hobby.mp3" },
+    { "id": "g6-trip", "word": "trip", "phonetic": "/trɪp/", "pos": "n.", "zh": "旅行", "example": "Have a wonderful trip!", "audioUrl": "/audio/k12/trip.mp3" }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "stages": [
+    {
+      "id": "primary",
+      "title": "小学",
+      "subtitle": "教育部义务教育新课标 · 一/二级",
+      "grades": [
+        {
+          "id": "grade-1",
+          "label": "一年级",
+          "units": [
+            {
+              "id": "g1-u1",
+              "title": "Unit 1 校园与文具",
+              "wordCount": 10,
+              "file": "/vocab/units/g1-u1.json"
+            }
+          ]
+        },
+        {
+          "id": "grade-2",
+          "label": "二年级",
+          "units": [
+            {
+              "id": "g2-u1",
+              "title": "Unit 1 房间与日常物品",
+              "wordCount": 10,
+              "file": "/vocab/units/g2-u1.json"
+            }
+          ]
+        },
+        {
+          "id": "grade-3",
+          "label": "三年级",
+          "units": [
+            {
+              "id": "g3-u1",
+              "title": "Unit 1 星期与方位",
+              "wordCount": 12,
+              "file": "/vocab/units/g3-u1.json"
+            }
+          ]
+        },
+        {
+          "id": "grade-4",
+          "label": "四年级",
+          "units": [
+            {
+              "id": "g4-u1",
+              "title": "Unit 1 学科与校园场所",
+              "wordCount": 12,
+              "file": "/vocab/units/g4-u1.json"
+            }
+          ]
+        },
+        {
+          "id": "grade-5",
+          "label": "五年级",
+          "units": [
+            {
+              "id": "g5-u1",
+              "title": "Unit 1 季节、天气与性格",
+              "wordCount": 12,
+              "file": "/vocab/units/g5-u1.json"
+            }
+          ]
+        },
+        {
+          "id": "grade-6",
+          "label": "六年级",
+          "units": [
+            {
+              "id": "g6-u1",
+              "title": "Unit 1 职业、出行与计划",
+              "wordCount": 12,
+              "file": "/vocab/units/g6-u1.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "middle",
+      "title": "初中",
+      "subtitle": "教育部义务教育新课标 · 三级",
+      "grades": [
+        {
+          "id": "grade-7",
+          "label": "七年级",
+          "units": [
+            {
+              "id": "g7-u1",
+              "title": "Unit 1 健康生活与习惯",
+              "wordCount": 12,
+              "file": "/vocab/units/g7-u1.json"
+            }
+          ]
+        },
+        {
+          "id": "grade-8",
+          "label": "八年级",
+          "units": [
+            {
+              "id": "g8-u1",
+              "title": "Unit 1 沟通、表达与探索",
+              "wordCount": 12,
+              "file": "/vocab/units/g8-u1.json"
+            }
+          ]
+        },
+        {
+          "id": "grade-9",
+          "label": "九年级",
+          "units": [
+            {
+              "id": "g9-u1",
+              "title": "Unit 1 文化、环境与责任",
+              "wordCount": 12,
+              "file": "/vocab/units/g9-u1.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "high",
+      "title": "高中",
+      "subtitle": "普通高中英语课程标准 · 核心词汇",
+      "grades": [
+        {
+          "id": "grade-10",
+          "label": "高一",
+          "units": [
+            {
+              "id": "g10-u1",
+              "title": "Unit 1 青春成长与品格",
+              "wordCount": 12,
+              "file": "/vocab/units/g10-u1.json"
+            }
+          ]
+        },
+        {
+          "id": "grade-11",
+          "label": "高二",
+          "units": [
+            {
+              "id": "g11-u1",
+              "title": "Unit 1 科学精神与创新",
+              "wordCount": 12,
+              "file": "/vocab/units/g11-u1.json"
+            }
+          ]
+        },
+        {
+          "id": "grade-12",
+          "label": "高三",
+          "units": [
+            {
+              "id": "g12-u1",
+              "title": "Unit 1 社会议题与思辨",
+              "wordCount": 12,
+              "file": "/vocab/units/g12-u1.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

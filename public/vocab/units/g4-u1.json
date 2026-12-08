@@ -1,0 +1,18 @@
+{
+  "unitId": "g4-u1",
+  "title": "Unit 1 学科与校园场所",
+  "words": [
+    { "id": "g4-english", "word": "English", "phonetic": "/ˈɪŋɡlɪʃ/", "pos": "n.", "zh": "英语", "example": "I like speaking English.", "audioUrl": "/audio/k12/english.mp3" },
+    { "id": "g4-math", "word": "math", "phonetic": "/mæθ/", "pos": "n.", "zh": "数学", "example": "Math is very useful.", "audioUrl": "/audio/k12/math.mp3" },
+    { "id": "g4-science", "word": "science", "phonetic": "/ˈsaɪəns/", "pos": "n.", "zh": "科学", "example": "Science helps us ask why.", "audioUrl": "/audio/k12/science.mp3" },
+    { "id": "g4-music", "word": "music", "phonetic": "/ˈmjuːzɪk/", "pos": "n.", "zh": "音乐", "example": "Listen to the happy music.", "audioUrl": "/audio/k12/music.mp3" },
+    { "id": "g4-art", "word": "art", "phonetic": "/ɑːt/", "pos": "n.", "zh": "美术；艺术", "example": "We paint in art class.", "audioUrl": "/audio/k12/art.mp3" },
+    { "id": "g4-classroom", "word": "classroom", "phonetic": "/ˈklɑːsruːm/", "pos": "n.", "zh": "教室", "example": "Our classroom is bright.", "audioUrl": "/audio/k12/classroom.mp3" },
+    { "id": "g4-library", "word": "library", "phonetic": "/ˈlaɪbrəri/", "pos": "n.", "zh": "图书馆", "example": "Be quiet in the library.", "audioUrl": "/audio/k12/library.mp3" },
+    { "id": "g4-playground", "word": "playground", "phonetic": "/ˈpleɪɡraʊnd/", "pos": "n.", "zh": "操场", "example": "Let's run on the playground.", "audioUrl": "/audio/k12/playground.mp3" },
+    { "id": "g4-homework", "word": "homework", "phonetic": "/ˈhəʊmwɜːk/", "pos": "n.", "zh": "家庭作业", "example": "Finish your homework first.", "audioUrl": "/audio/k12/homework.mp3" },
+    { "id": "g4-question", "word": "question", "phonetic": "/ˈkwestʃən/", "pos": "n.", "zh": "问题", "example": "That is a great question.", "audioUrl": "/audio/k12/question.mp3" },
+    { "id": "g4-answer", "word": "answer", "phonetic": "/ˈɑːnsər/", "pos": "n./v.", "zh": "回答；答案", "example": "Can you answer me?", "audioUrl": "/audio/k12/answer.mp3" },
+    { "id": "g4-breakfast", "word": "breakfast", "phonetic": "/ˈbrekfəst/", "pos": "n.", "zh": "早餐", "example": "I eat eggs for breakfast.", "audioUrl": "/audio/k12/breakfast.mp3" }
+  ]
+}

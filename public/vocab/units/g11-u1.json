@@ -1,0 +1,18 @@
+{
+  "unitId": "g11-u1",
+  "title": "Unit 1 科学精神与创新",
+  "words": [
+    { "id": "g11-innovation", "word": "innovation", "phonetic": "/ˌɪnəˈveɪʃn/", "pos": "n.", "zh": "创新；革新", "example": "Technological innovation drives progress.", "audioUrl": "/audio/k12/innovation.mp3" },
+    { "id": "g11-efficient", "word": "efficient", "phonetic": "/ɪˈfɪʃnt/", "pos": "adj.", "zh": "高效的", "example": "Clean code makes the app more efficient.", "audioUrl": "/audio/k12/efficient.mp3" },
+    { "id": "g11-analyze", "word": "analyze", "phonetic": "/ˈænəlaɪz/", "pos": "v.", "zh": "分析", "example": "Let's analyze the data carefully.", "audioUrl": "/audio/k12/analyze.mp3" },
+    { "id": "g11-evidence", "word": "evidence", "phonetic": "/ˈevɪdəns/", "pos": "n.", "zh": "证据；证明", "example": "Support your claim with clear evidence.", "audioUrl": "/audio/k12/evidence.mp3" },
+    { "id": "g11-accurate", "word": "accurate", "phonetic": "/ˈækjərət/", "pos": "adj.", "zh": "准确的；精确的", "example": "Always check for accurate information.", "audioUrl": "/audio/k12/accurate.mp3" },
+    { "id": "g11-potential", "word": "potential", "phonetic": "/pəˈtenʃl/", "pos": "n./adj.", "zh": "潜力；潜在的", "example": "AI tools unlock creative potential.", "audioUrl": "/audio/k12/potential.mp3" },
+    { "id": "g11-transform", "word": "transform", "phonetic": "/trænsˈfɔːm/", "pos": "v.", "zh": "改变；转换", "example": "Education can transform a person's life.", "audioUrl": "/audio/k12/transform.mp3" },
+    { "id": "g11-reliable", "word": "reliable", "phonetic": "/rɪˈlaɪəbl/", "pos": "adj.", "zh": "可靠的；可信赖的", "example": "Build a reliable system step by step.", "audioUrl": "/audio/k12/reliable.mp3" },
+    { "id": "g11-demonstrate", "word": "demonstrate", "phonetic": "/ˈdemənstreɪt/", "pos": "v.", "zh": "证明；演示", "example": "The experiment demonstrates the principle.", "audioUrl": "/audio/k12/demonstrate.mp3" },
+    { "id": "g11-overcome", "word": "overcome", "phonetic": "/ˌəʊvəˈkʌm/", "pos": "v.", "zh": "克服；战胜", "example": "We overcame the bug together.", "audioUrl": "/audio/k12/overcome.mp3" },
+    { "id": "g11-significant", "word": "significant", "phonetic": "/sɪɡˈnɪfɪkənt/", "pos": "adj.", "zh": "重要的；显著的", "example": "That was a significant breakthrough.", "audioUrl": "/audio/k12/significant.mp3" },
+    { "id": "g11-observe", "word": "observe", "phonetic": "/əbˈzɜːv/", "pos": "v.", "zh": "观察；遵守", "example": "Observe how the pattern repeats.", "audioUrl": "/audio/k12/observe.mp3" }
+  ]
+}

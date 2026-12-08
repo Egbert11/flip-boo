@@ -1,0 +1,16 @@
+{
+  "unitId": "g1-u1",
+  "title": "Unit 1 校园与文具",
+  "words": [
+    { "id": "g1-book", "word": "book", "phonetic": "/bʊk/", "pos": "n.", "zh": "书", "example": "Open your book.", "audioUrl": "/audio/k12/book.mp3" },
+    { "id": "g1-pen", "word": "pen", "phonetic": "/pen/", "pos": "n.", "zh": "钢笔", "example": "I have a blue pen.", "audioUrl": "/audio/k12/pen.mp3" },
+    { "id": "g1-pencil", "word": "pencil", "phonetic": "/ˈpensl/", "pos": "n.", "zh": "铅笔", "example": "Draw with a pencil.", "audioUrl": "/audio/k12/pencil.mp3" },
+    { "id": "g1-ruler", "word": "ruler", "phonetic": "/ˈruːlər/", "pos": "n.", "zh": "尺子", "example": "Pass me the ruler.", "audioUrl": "/audio/k12/ruler.mp3" },
+    { "id": "g1-bag", "word": "bag", "phonetic": "/bæɡ/", "pos": "n.", "zh": "书包；袋子", "example": "Put it in your bag.", "audioUrl": "/audio/k12/bag.mp3" },
+    { "id": "g1-desk", "word": "desk", "phonetic": "/desk/", "pos": "n.", "zh": "书桌", "example": "Clean your desk.", "audioUrl": "/audio/k12/desk.mp3" },
+    { "id": "g1-chair", "word": "chair", "phonetic": "/tʃeər/", "pos": "n.", "zh": "椅子", "example": "Sit on the chair.", "audioUrl": "/audio/k12/chair.mp3" },
+    { "id": "g1-teacher", "word": "teacher", "phonetic": "/ˈtiːtʃər/", "pos": "n.", "zh": "老师", "example": "Good morning, teacher!", "audioUrl": "/audio/k12/teacher.mp3" },
+    { "id": "g1-school", "word": "school", "phonetic": "/skuːl/", "pos": "n.", "zh": "学校", "example": "I go to school.", "audioUrl": "/audio/k12/school.mp3" },
+    { "id": "g1-friend", "word": "friend", "phonetic": "/frend/", "pos": "n.", "zh": "朋友", "example": "You are my friend.", "audioUrl": "/audio/k12/friend.mp3" }
+  ]
+}

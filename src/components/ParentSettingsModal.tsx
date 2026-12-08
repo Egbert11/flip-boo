@@ -68,7 +68,22 @@ export function ParentSettingsModal({
             </div>
           </form>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-3.5">
+            <label className="flex items-center justify-between rounded-2xl bg-slate-50 p-3.5 cursor-pointer">
+              <div>
+                <div className="font-extrabold text-slate-800">锁定仅幼儿园模式</div>
+                <div className="text-xs text-slate-500">隐藏小学/初高中切换，防低龄宝宝误切</div>
+              </div>
+              <input
+                type="checkbox"
+                checked={settings.lockPreKMode}
+                onChange={(e) =>
+                  onUpdateSettings({ ...settings, lockPreKMode: e.target.checked })
+                }
+                className="w-5 h-5 accent-indigo-500"
+              />
+            </label>
+
             <label className="flex items-center justify-between rounded-2xl bg-slate-50 p-3.5 cursor-pointer">
               <div>
                 <div className="font-extrabold text-slate-800">开局偷看卡片</div>
@@ -122,7 +137,7 @@ export function ParentSettingsModal({
                   className="w-full flex items-center justify-center gap-2 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 py-3 font-extrabold text-sm cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
-                  重置所有星星和贴纸
+                  重置所有星星、贴纸与生词本
                 </button>
               ) : (
                 <div className="flex gap-2">

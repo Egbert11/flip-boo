@@ -1,0 +1,18 @@
+{
+  "unitId": "g7-u1",
+  "title": "Unit 1 健康生活与习惯",
+  "words": [
+    { "id": "g7-exercise", "word": "exercise", "phonetic": "/ˈeksəsaɪz/", "pos": "n./v.", "zh": "锻炼；练习", "example": "Regular exercise keeps you energetic.", "audioUrl": "/audio/k12/exercise.mp3" },
+    { "id": "g7-habit", "word": "habit", "phonetic": "/ˈhæbɪt/", "pos": "n.", "zh": "习惯", "example": "Reading daily is a good habit.", "audioUrl": "/audio/k12/habit.mp3" },
+    { "id": "g7-important", "word": "important", "phonetic": "/ɪmˈpɔːtnt/", "pos": "adj.", "zh": "重要的", "example": "Sleep is important for growth.", "audioUrl": "/audio/k12/important.mp3" },
+    { "id": "g7-relax", "word": "relax", "phonetic": "/rɪˈlæks/", "pos": "v.", "zh": "放松；休息", "example": "Listen to music to relax.", "audioUrl": "/audio/k12/relax.mp3" },
+    { "id": "g7-practice", "word": "practice", "phonetic": "/ˈpræktɪs/", "pos": "v./n.", "zh": "练习", "example": "Practice makes perfect.", "audioUrl": "/audio/k12/practice.mp3" },
+    { "id": "g7-remember", "word": "remember", "phonetic": "/rɪˈmembər/", "pos": "v.", "zh": "记得；记住", "example": "Remember to drink enough water.", "audioUrl": "/audio/k12/remember.mp3" },
+    { "id": "g7-delicious", "word": "delicious", "phonetic": "/dɪˈlɪʃəs/", "pos": "adj.", "zh": "美味的", "example": "This soup tastes delicious.", "audioUrl": "/audio/k12/delicious.mp3" },
+    { "id": "g7-weather", "word": "weather", "phonetic": "/ˈweðər/", "pos": "n.", "zh": "天气", "example": "What is the weather like today?", "audioUrl": "/audio/k12/weather.mp3" },
+    { "id": "g7-arrive", "word": "arrive", "phonetic": "/əˈraɪv/", "pos": "v.", "zh": "到达", "example": "We will arrive before noon.", "audioUrl": "/audio/k12/arrive.mp3" },
+    { "id": "g7-describe", "word": "describe", "phonetic": "/dɪˈskraɪb/", "pos": "v.", "zh": "描述；形容", "example": "Can you describe your hometown?", "audioUrl": "/audio/k12/describe.mp3" },
+    { "id": "g7-popular", "word": "popular", "phonetic": "/ˈpɒpjələr/", "pos": "adj.", "zh": "受欢迎的", "example": "Football is popular worldwide.", "audioUrl": "/audio/k12/popular.mp3" },
+    { "id": "g7-different", "word": "different", "phonetic": "/ˈdɪfrənt/", "pos": "adj.", "zh": "不同的", "example": "Everyone has different talents.", "audioUrl": "/audio/k12/different.mp3" }
+  ]
+}

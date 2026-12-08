@@ -1,0 +1,18 @@
+{
+  "unitId": "g8-u1",
+  "title": "Unit 1 沟通、表达与探索",
+  "words": [
+    { "id": "g8-communicate", "word": "communicate", "phonetic": "/kəˈmjuːnɪkeɪt/", "pos": "v.", "zh": "交流；沟通", "example": "We communicate clearly with each other.", "audioUrl": "/audio/k12/communicate.mp3" },
+    { "id": "g8-experience", "word": "experience", "phonetic": "/ɪkˈspɪəriəns/", "pos": "n./v.", "zh": "经历；经验", "example": "Volunteering was a valuable experience.", "audioUrl": "/audio/k12/experience.mp3" },
+    { "id": "g8-improve", "word": "improve", "phonetic": "/ɪmˈpruːv/", "pos": "v.", "zh": "改善；提高", "example": "Daily reading helps improve writing.", "audioUrl": "/audio/k12/improve.mp3" },
+    { "id": "g8-develop", "word": "develop", "phonetic": "/dɪˈveləp/", "pos": "v.", "zh": "发展；培养", "example": "Develop curiosity from a young age.", "audioUrl": "/audio/k12/develop.mp3" },
+    { "id": "g8-compare", "word": "compare", "phonetic": "/kəmˈpeər/", "pos": "v.", "zh": "比较；对比", "example": "Compare the two solutions carefully.", "audioUrl": "/audio/k12/compare.mp3" },
+    { "id": "g8-decide", "word": "decide", "phonetic": "/dɪˈsaɪd/", "pos": "v.", "zh": "决定", "example": "She decided to learn coding.", "audioUrl": "/audio/k12/decide.mp3" },
+    { "id": "g8-imagine", "word": "imagine", "phonetic": "/ɪˈmædʒɪn/", "pos": "v.", "zh": "想象；设想", "example": "Imagine life in fifty years.", "audioUrl": "/audio/k12/imagine.mp3" },
+    { "id": "g8-encourage", "word": "encourage", "phonetic": "/ɪnˈkʌrɪdʒ/", "pos": "v.", "zh": "鼓励", "example": "Parents should encourage kids to try.", "audioUrl": "/audio/k12/encourage.mp3" },
+    { "id": "g8-possible", "word": "possible", "phonetic": "/ˈpɒsəbl/", "pos": "adj.", "zh": "可能的", "example": "Everything is possible with effort.", "audioUrl": "/audio/k12/possible.mp3" },
+    { "id": "g8-independent", "word": "independent", "phonetic": "/ˌɪndɪˈpendənt/", "pos": "adj.", "zh": "独立的", "example": "Learn to be an independent thinker.", "audioUrl": "/audio/k12/independent.mp3" },
+    { "id": "g8-wonderful", "word": "wonderful", "phonetic": "/ˈwʌndəfl/", "pos": "adj.", "zh": "精彩的；极好的", "example": "They had a wonderful time together.", "audioUrl": "/audio/k12/wonderful.mp3" },
+    { "id": "g8-reason", "word": "reason", "phonetic": "/ˈriːzn/", "pos": "n.", "zh": "原因；理由", "example": "Tell me the reason for your choice.", "audioUrl": "/audio/k12/reason.mp3" }
+  ]
+}

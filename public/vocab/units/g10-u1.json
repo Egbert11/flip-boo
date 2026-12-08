@@ -1,0 +1,18 @@
+{
+  "unitId": "g10-u1",
+  "title": "Unit 1 青春成长与品格",
+  "words": [
+    { "id": "g10-challenge", "word": "challenge", "phonetic": "/ˈtʃælɪndʒ/", "pos": "n./v.", "zh": "挑战", "example": "Every challenge brings a chance to grow.", "audioUrl": "/audio/k12/challenge.mp3" },
+    { "id": "g10-confidence", "word": "confidence", "phonetic": "/ˈkɒnfɪdəns/", "pos": "n.", "zh": "信心；自信", "example": "Practice builds real confidence.", "audioUrl": "/audio/k12/confidence.mp3" },
+    { "id": "g10-curious", "word": "curious", "phonetic": "/ˈkjʊəriəs/", "pos": "adj.", "zh": "好奇的", "example": "Stay curious about how the world works.", "audioUrl": "/audio/k12/curious.mp3" },
+    { "id": "g10-concentrate", "word": "concentrate", "phonetic": "/ˈkɒnsntreɪt/", "pos": "v.", "zh": "集中注意力", "example": "Concentrate on one task at a time.", "audioUrl": "/audio/k12/concentrate.mp3" },
+    { "id": "g10-explore", "word": "explore", "phonetic": "/ɪkˈsplɔːr/", "pos": "v.", "zh": "探索；探讨", "example": "Students explore new ideas in the lab.", "audioUrl": "/audio/k12/explore.mp3" },
+    { "id": "g10-strategy", "word": "strategy", "phonetic": "/ˈstrætədʒi/", "pos": "n.", "zh": "策略；规划", "example": "Reviewing words daily is a smart strategy.", "audioUrl": "/audio/k12/strategy.mp3" },
+    { "id": "g10-determined", "word": "determined", "phonetic": "/dɪˈtɜːmɪnd/", "pos": "adj.", "zh": "坚定的；有决心的", "example": "She was determined to master English.", "audioUrl": "/audio/k12/determined.mp3" },
+    { "id": "g10-admire", "word": "admire", "phonetic": "/ədˈmaɪər/", "pos": "v.", "zh": "钦佩；欣赏", "example": "I admire his patience and kindness.", "audioUrl": "/audio/k12/admire.mp3" },
+    { "id": "g10-attitude", "word": "attitude", "phonetic": "/ˈætɪtjuːd/", "pos": "n.", "zh": "态度；看法", "example": "A positive attitude changes everything.", "audioUrl": "/audio/k12/attitude.mp3" },
+    { "id": "g10-opportunity", "word": "opportunity", "phonetic": "/ˌɒpəˈtjuːnəti/", "pos": "n.", "zh": "机会；时机", "example": "Seize every opportunity to learn.", "audioUrl": "/audio/k12/opportunity.mp3" },
+    { "id": "g10-recommend", "word": "recommend", "phonetic": "/ˌrekəˈmend/", "pos": "v.", "zh": "推荐；建议", "example": "I strongly recommend this science book.", "audioUrl": "/audio/k12/recommend.mp3" },
+    { "id": "g10-unique", "word": "unique", "phonetic": "/juˈniːk/", "pos": "adj.", "zh": "独特的", "example": "Each learner has a unique rhythm.", "audioUrl": "/audio/k12/unique.mp3" }
+  ]
+}

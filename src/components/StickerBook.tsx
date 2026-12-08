@@ -1,11 +1,11 @@
 import { ArrowLeft, Lock, Volume2 } from 'lucide-react';
-import { THEMES, type WordId, type WordItem } from '../data/themes';
+import { PREK_THEMES, type PreKWordId, type PreKWordItem } from '../data/prekThemes';
 import { WordIllustration } from './WordIllustration';
 
 interface StickerBookProps {
-  collectedStickers: WordId[];
-  activeBounceId: WordId | null;
-  onTapSticker: (word: WordItem) => void;
+  collectedStickers: PreKWordId[];
+  activeBounceId: PreKWordId | null;
+  onTapSticker: (word: PreKWordItem) => void;
   onBack: () => void;
 }
 
@@ -16,11 +16,10 @@ export function StickerBook({
   onBack,
 }: StickerBookProps) {
   const collectedSet = new Set(collectedStickers);
-  const totalCount = THEMES.reduce((sum, t) => sum + t.words.length, 0);
+  const totalCount = PREK_THEMES.reduce((sum, t) => sum + t.words.length, 0);
 
   return (
     <div className="safe-pad h-full w-full flex flex-col max-w-5xl mx-auto">
-      {/* Header */}
       <header className="flex items-center justify-between gap-3 py-2 shrink-0">
         <button
           type="button"
@@ -41,9 +40,8 @@ export function StickerBook({
         <div className="w-20" />
       </header>
 
-      {/* Scrollable sticker album */}
       <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-5 py-3 pr-1">
-        {THEMES.map((theme) => {
+        {PREK_THEMES.map((theme) => {
           const count = theme.words.filter((w) => collectedSet.has(w.id)).length;
           return (
             <section
@@ -60,7 +58,7 @@ export function StickerBook({
                 </span>
               </div>
 
-              <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-8 gap-2.5 sm:gap-3">
                 {theme.words.map((word) => {
                   const unlocked = collectedSet.has(word.id);
                   const bouncing = activeBounceId === word.id;
@@ -77,7 +75,7 @@ export function StickerBook({
                       } ${bouncing ? 'scale-110 ring-4 ring-amber-400' : ''}`}
                     >
                       <div className={unlocked ? '' : 'grayscale brightness-0 opacity-25'}>
-                        <WordIllustration wordId={word.id} className="w-12 h-12 sm:w-14 sm:h-14" />
+                        <WordIllustration wordId={word.id} className="w-11 h-11 sm:w-14 sm:h-14" />
                       </div>
                       {unlocked ? (
                         <span className="mt-1 text-[11px] sm:text-xs font-extrabold text-slate-700 truncate max-w-full flex items-center gap-0.5">

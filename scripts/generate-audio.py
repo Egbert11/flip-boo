@@ -1,5 +1,8 @@
 """
-Generate natural English pronunciation MP3 files into public/audio/ using edge-tts.
+Generate natural English pronunciation MP3 files into:
+  - public/audio/prek/<id>.mp3
+  - public/audio/k12/<word>.mp3
+  - public/audio/phrases/<key>.mp3
 
 Usage (with edge-tts installed):
     python scripts/generate-audio.py
@@ -8,15 +11,16 @@ Usage (with edge-tts installed):
 from __future__ import annotations
 
 import asyncio
+import json
 from pathlib import Path
 import re
 import edge_tts
 
 ROOT = Path(__file__).resolve().parent.parent
-THEMES_TS = ROOT / "src" / "data" / "themes.ts"
-OUT_DIR = ROOT / "public" / "audio"
+PREK_TS = ROOT / "src" / "data" / "prekThemes.ts"
+UNITS_DIR = ROOT / "public" / "vocab" / "units"
+AUDIO_DIR = ROOT / "public" / "audio"
 
-# AnaNeural is warm, bright, and kid-friendly; JennyNeural is a solid backup.
 VOICE = "en-US-AnaNeural"
 RATE = "-10%"
 
@@ -30,19 +34,37 @@ PHRASES: dict[str, str] = {
 }
 
 
-def extract_words_from_themes() -> dict[str, str]:
-    content = THEMES_TS.read_text(encoding="utf-8")
-    pattern = re.compile(r"id:\s*'([^']+)'\s*,\s*word:\s*'([^']+)'")
-    words = {match.group(1): match.group(2) for match in pattern.finditer(content)}
-    if not words:
-        raise RuntimeError(f"No words found in {THEMES_TS}")
-    return words
+def extract_prek_words() -> list[tuple[Path, str]]:
+    content = PREK_TS.read_text(encoding="utf-8")
+    pattern = re.compile(r"w\(\s*'([^']+)'\s*,\s*'([^']+)'")
+    tasks: list[tuple[Path, str]] = []
+    for match in pattern.finditer(content):
+        word_id, word_text = match.group(1), match.group(2)
+        tasks.append((AUDIO_DIR / "prek" / f"{word_id}.mp3", word_text))
+    if not tasks:
+        raise RuntimeError(f"No Pre-K words found in {PREK_TS}")
+    return tasks
 
 
-async def synthesize(key: str, text: str, semaphore: asyncio.Semaphore) -> None:
-    out_path = OUT_DIR / f"{key}.mp3"
+def extract_k12_words() -> list[tuple[Path, str]]:
+    seen_urls: set[str] = set()
+    tasks: list[tuple[Path, str]] = []
+    for json_file in sorted(UNITS_DIR.glob("*.json")):
+        data = json.loads(json_file.read_text(encoding="utf-8"))
+        for item in data.get("words", []):
+            audio_url: str = item["audioUrl"]
+            if audio_url in seen_urls:
+                continue
+            seen_urls.add(audio_url)
+            rel = audio_url.lstrip("/")
+            tasks.append((ROOT / "public" / rel, item["word"]))
+    return tasks
+
+
+async def synthesize(out_path: Path, text: str, semaphore: asyncio.Semaphore) -> None:
     if out_path.exists() and out_path.stat().st_size > 0:
         return
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     async with semaphore:
         communicate = edge_tts.Communicate(text=text, voice=VOICE, rate=RATE)
         await communicate.save(str(out_path))
@@ -50,11 +72,16 @@ async def synthesize(key: str, text: str, semaphore: asyncio.Semaphore) -> None:
 
 
 async def main() -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    items = {**extract_words_from_themes(), **PHRASES}
-    semaphore = asyncio.Semaphore(5)
-    await asyncio.gather(*(synthesize(k, v, semaphore) for k, v in items.items()))
-    print(f"Done. Total audio files in {OUT_DIR.relative_to(ROOT)}: {len(list(OUT_DIR.glob('*.mp3')))}")
+    tasks: list[tuple[Path, str]] = []
+    tasks.extend(extract_prek_words())
+    tasks.extend(extract_k12_words())
+    for key, text in PHRASES.items():
+        tasks.append((AUDIO_DIR / "phrases" / f"{key}.mp3", text))
+
+    semaphore = asyncio.Semaphore(6)
+    await asyncio.gather(*(synthesize(path, text, semaphore) for path, text in tasks))
+    total = len(list(AUDIO_DIR.rglob("*.mp3")))
+    print(f"Done. Total MP3 files in {AUDIO_DIR.relative_to(ROOT)}: {total}")
 
 
 if __name__ == "__main__":

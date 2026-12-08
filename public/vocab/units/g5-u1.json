@@ -1,0 +1,18 @@
+{
+  "unitId": "g5-u1",
+  "title": "Unit 1 季节、天气与性格",
+  "words": [
+    { "id": "g5-spring", "word": "spring", "phonetic": "/sprɪŋ/", "pos": "n.", "zh": "春天", "example": "Flowers bloom in spring.", "audioUrl": "/audio/k12/spring.mp3" },
+    { "id": "g5-summer", "word": "summer", "phonetic": "/ˈsʌmər/", "pos": "n.", "zh": "夏天", "example": "We swim in summer.", "audioUrl": "/audio/k12/summer.mp3" },
+    { "id": "g5-autumn", "word": "autumn", "phonetic": "/ˈɔːtəm/", "pos": "n.", "zh": "秋天", "example": "Leaves fall in autumn.", "audioUrl": "/audio/k12/autumn.mp3" },
+    { "id": "g5-winter", "word": "winter", "phonetic": "/ˈwɪntər/", "pos": "n.", "zh": "冬天", "example": "It is cold in winter.", "audioUrl": "/audio/k12/winter.mp3" },
+    { "id": "g5-sunny", "word": "sunny", "phonetic": "/ˈsʌni/", "pos": "adj.", "zh": "晴朗的", "example": "It is a sunny day.", "audioUrl": "/audio/k12/sunny.mp3" },
+    { "id": "g5-windy", "word": "windy", "phonetic": "/ˈwɪndi/", "pos": "adj.", "zh": "有风的", "example": "Fly a kite when it is windy.", "audioUrl": "/audio/k12/windy.mp3" },
+    { "id": "g5-polite", "word": "polite", "phonetic": "/pəˈlaɪt/", "pos": "adj.", "zh": "有礼貌的", "example": "Always be polite to others.", "audioUrl": "/audio/k12/polite.mp3" },
+    { "id": "g5-clever", "word": "clever", "phonetic": "/ˈklevər/", "pos": "adj.", "zh": "聪明的", "example": "What a clever idea!", "audioUrl": "/audio/k12/clever.mp3" },
+    { "id": "g5-helpful", "word": "helpful", "phonetic": "/ˈhelpfl/", "pos": "adj.", "zh": "乐于助人的", "example": "She is very helpful at home.", "audioUrl": "/audio/k12/helpful.mp3" },
+    { "id": "g5-healthy", "word": "healthy", "phonetic": "/ˈhelθi/", "pos": "adj.", "zh": "健康的", "example": "Vegetables keep us healthy.", "audioUrl": "/audio/k12/healthy.mp3" },
+    { "id": "g5-usually", "word": "usually", "phonetic": "/ˈjuːʒuəli/", "pos": "adv.", "zh": "通常", "example": "I usually walk to school.", "audioUrl": "/audio/k12/usually.mp3" },
+    { "id": "g5-weekend", "word": "weekend", "phonetic": "/ˌwiːkˈend/", "pos": "n.", "zh": "周末", "example": "Have a nice weekend!", "audioUrl": "/audio/k12/weekend.mp3" }
+  ]
+}

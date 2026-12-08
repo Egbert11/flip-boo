@@ -1,0 +1,18 @@
+{
+  "unitId": "g9-u1",
+  "title": "Unit 1 文化、环境与责任",
+  "words": [
+    { "id": "g9-environment", "word": "environment", "phonetic": "/ɪnˈvaɪrənmənt/", "pos": "n.", "zh": "环境", "example": "Protect our natural environment.", "audioUrl": "/audio/k12/environment.mp3" },
+    { "id": "g9-knowledge", "word": "knowledge", "phonetic": "/ˈnɒlɪdʒ/", "pos": "n.", "zh": "知识；学问", "example": "Knowledge opens new doors.", "audioUrl": "/audio/k12/knowledge.mp3" },
+    { "id": "g9-tradition", "word": "tradition", "phonetic": "/trəˈdɪʃn/", "pos": "n.", "zh": "传统", "example": "Family reunions are a warm tradition.", "audioUrl": "/audio/k12/tradition.mp3" },
+    { "id": "g9-achieve", "word": "achieve", "phonetic": "/əˈtʃiːv/", "pos": "v.", "zh": "实现；达到", "example": "Work steadily to achieve your goal.", "audioUrl": "/audio/k12/achieve.mp3" },
+    { "id": "g9-suggest", "word": "suggest", "phonetic": "/səˈdʒest/", "pos": "v.", "zh": "建议；提议", "example": "I suggest starting with small steps.", "audioUrl": "/audio/k12/suggest.mp3" },
+    { "id": "g9-consider", "word": "consider", "phonetic": "/kənˈsɪdər/", "pos": "v.", "zh": "考虑；认为", "example": "Consider both sides before judging.", "audioUrl": "/audio/k12/consider.mp3" },
+    { "id": "g9-recycle", "word": "recycle", "phonetic": "/ˌriːˈsaɪkl/", "pos": "v.", "zh": "回收利用", "example": "We recycle paper and plastic bottles.", "audioUrl": "/audio/k12/recycle.mp3" },
+    { "id": "g9-valuable", "word": "valuable", "phonetic": "/ˈvæljuəbl/", "pos": "adj.", "zh": "宝贵的；有价值的", "example": "Time with family is valuable.", "audioUrl": "/audio/k12/valuable.mp3" },
+    { "id": "g9-responsible", "word": "responsible", "phonetic": "/rɪˈspɒnsəbl/", "pos": "adj.", "zh": "负责任的", "example": "Be responsible for your own actions.", "audioUrl": "/audio/k12/responsible.mp3" },
+    { "id": "g9-patient", "word": "patient", "phonetic": "/ˈpeɪʃnt/", "pos": "adj./n.", "zh": "耐心的；病人", "example": "Teachers are patient with young learners.", "audioUrl": "/audio/k12/patient.mp3" },
+    { "id": "g9-influence", "word": "influence", "phonetic": "/ˈɪnfluəns/", "pos": "n./v.", "zh": "影响", "example": "Good books influence how we think.", "audioUrl": "/audio/k12/influence.mp3" },
+    { "id": "g9-proud", "word": "proud", "phonetic": "/praʊd/", "pos": "adj.", "zh": "自豪的；骄傲的", "example": "We are proud of your progress.", "audioUrl": "/audio/k12/proud.mp3" }
+  ]
+}

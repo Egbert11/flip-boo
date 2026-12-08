@@ -1,0 +1,16 @@
+{
+  "unitId": "g2-u1",
+  "title": "Unit 1 房间与日常物品",
+  "words": [
+    { "id": "g2-bed", "word": "bed", "phonetic": "/bed/", "pos": "n.", "zh": "床", "example": "Go to bed early.", "audioUrl": "/audio/k12/bed.mp3" },
+    { "id": "g2-door", "word": "door", "phonetic": "/dɔːr/", "pos": "n.", "zh": "门", "example": "Close the door, please.", "audioUrl": "/audio/k12/door.mp3" },
+    { "id": "g2-window", "word": "window", "phonetic": "/ˈwɪndəʊ/", "pos": "n.", "zh": "窗户", "example": "Look out the window.", "audioUrl": "/audio/k12/window.mp3" },
+    { "id": "g2-table", "word": "table", "phonetic": "/ˈteɪbl/", "pos": "n.", "zh": "桌子", "example": "Dinner is on the table.", "audioUrl": "/audio/k12/table.mp3" },
+    { "id": "g2-clock", "word": "clock", "phonetic": "/klɒk/", "pos": "n.", "zh": "时钟", "example": "The clock says eight.", "audioUrl": "/audio/k12/clock.mp3" },
+    { "id": "g2-lamp", "word": "lamp", "phonetic": "/læmp/", "pos": "n.", "zh": "台灯", "example": "Turn on the lamp.", "audioUrl": "/audio/k12/lamp.mp3" },
+    { "id": "g2-box", "word": "box", "phonetic": "/bɒks/", "pos": "n.", "zh": "盒子", "example": "What is in the box?", "audioUrl": "/audio/k12/box.mp3" },
+    { "id": "g2-cup", "word": "cup", "phonetic": "/kʌp/", "pos": "n.", "zh": "杯子", "example": "A cup of warm milk.", "audioUrl": "/audio/k12/cup.mp3" },
+    { "id": "g2-key", "word": "key", "phonetic": "/kiː/", "pos": "n.", "zh": "钥匙", "example": "Where is my key?", "audioUrl": "/audio/k12/key.mp3" },
+    { "id": "g2-home", "word": "home", "phonetic": "/həʊm/", "pos": "n.", "zh": "家", "example": "Welcome home!", "audioUrl": "/audio/k12/home.mp3" }
+  ]
+}

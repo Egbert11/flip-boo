@@ -1,12 +1,12 @@
 import confetti from 'canvas-confetti';
 import { BookOpen, Gift, Home, RotateCcw, Sparkles, Star, Volume2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type { WordItem } from '../data/themes';
+import type { PreKWordItem } from '../data/prekThemes';
 import { audioEngine } from '../lib/audio';
 import { WordIllustration } from './WordIllustration';
 
 interface RewardModalProps {
-  rewardWord: WordItem;
+  rewardWord: PreKWordItem;
   isNewSticker: boolean;
   starsEarned: number;
   sfxEnabled: boolean;
@@ -62,7 +62,6 @@ export function RewardModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
       <div className="w-full max-w-md rounded-[2.25rem] bg-white border-4 border-amber-300 shadow-2xl p-6 sm:p-8 text-center animate-pop-in">
-        {/* Stars earned */}
         <div className="flex items-center justify-center gap-2 mb-3">
           {Array.from({ length: starsEarned }).map((_, idx) => (
             <Star

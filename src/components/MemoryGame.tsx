@@ -1,6 +1,6 @@
 import { ArrowLeft, Check, Eye, RotateCcw, Star } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ThemePack, WordId, WordItem } from '../data/themes';
+import type { PreKThemePack, PreKWordId, PreKWordItem } from '../data/prekThemes';
 import { audioEngine, type PhraseKey } from '../lib/audio';
 import {
   calculateStars,
@@ -14,11 +14,11 @@ import { RewardModal } from './RewardModal';
 import { WordIllustration } from './WordIllustration';
 
 interface MemoryGameProps {
-  theme: ThemePack;
+  theme: PreKThemePack;
   difficulty: DifficultyLevel;
   settings: AppSettings;
-  collectedStickers: WordId[];
-  onRoundComplete: (rewardWord: WordItem, starsEarned: number) => void;
+  collectedStickers: PreKWordId[];
+  onRoundComplete: (rewardWord: PreKWordItem, starsEarned: number) => void;
   onOpenStickerBook: () => void;
   onBack: () => void;
 }
@@ -42,7 +42,7 @@ export function MemoryGame({
   const [isPreviewing, setIsPreviewing] = useState(settings.previewAtStart);
   const [moves, setMoves] = useState(0);
   const [rewardState, setRewardState] = useState<{
-    word: WordItem;
+    word: PreKWordItem;
     isNew: boolean;
     starsEarned: number;
   } | null>(null);
@@ -62,7 +62,6 @@ export function MemoryGame({
     return id;
   }, []);
 
-  // Preload this theme's audio & run opening preview if enabled
   useEffect(() => {
     audioEngine.preloadUrls(theme.words.map((w) => w.audioUrl));
     if (settings.previewAtStart) {
@@ -107,7 +106,6 @@ export function MemoryGame({
   const handleCardTap = (card: MemoryCard) => {
     void audioEngine.unlock();
 
-    // Tapping an already matched card replays its English pronunciation
     if (card.isMatched) {
       void audioEngine.playVoiceUrl(card.audioUrl, card.word);
       return;
@@ -115,7 +113,6 @@ export function MemoryGame({
 
     if (isPreviewing || isChecking || rewardState) return;
 
-    // Tapping the currently single-flipped card replays its word
     if (flippedUids.includes(card.uid)) {
       void audioEngine.playVoiceUrl(card.audioUrl, card.word);
       return;
@@ -140,7 +137,6 @@ export function MemoryGame({
     const secondCard = cards.find((c) => c.uid === secondUid);
 
     if (firstCard && secondCard && firstCard.wordId === secondCard.wordId) {
-      // Match!
       schedule(() => {
         audioEngine.playMatchSfx(settings.sfxEnabled);
         if (settings.voiceFeedbackEnabled && matchedPairCount + 1 < pairCount) {
@@ -172,7 +168,6 @@ export function MemoryGame({
         }
       }, 420);
     } else {
-      // Not a match — gentle boop and flip back smoothly
       schedule(() => {
         audioEngine.playSoftBoopSfx(settings.sfxEnabled);
       }, 380);
@@ -192,7 +187,6 @@ export function MemoryGame({
 
   return (
     <div className="safe-pad h-full w-full flex flex-col max-w-5xl mx-auto">
-      {/* Top Bar */}
       <header className="flex items-center justify-between gap-2 py-2 shrink-0">
         <button
           type="button"
@@ -203,7 +197,6 @@ export function MemoryGame({
           <span className="hidden sm:inline">返回</span>
         </button>
 
-        {/* Progress Stars (one per pair) */}
         <div className="flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/90 px-4 py-2 border-2 border-amber-200 shadow-sm">
           {Array.from({ length: pairCount }).map((_, idx) => {
             const lit = idx < matchedPairCount;
@@ -220,7 +213,6 @@ export function MemoryGame({
           })}
         </div>
 
-        {/* Helper Actions: Peek + Restart */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -244,7 +236,6 @@ export function MemoryGame({
         </div>
       </header>
 
-      {/* Preview banner */}
       <div className="h-7 flex items-center justify-center shrink-0">
         {isPreviewing ? (
           <span className="rounded-full bg-indigo-500 text-white px-4 py-0.5 text-xs sm:text-sm font-extrabold animate-pulse">
@@ -257,7 +248,6 @@ export function MemoryGame({
         )}
       </div>
 
-      {/* Card Grid */}
       <main className="flex-1 min-h-0 flex items-center justify-center py-2">
         <div className={`w-full h-full mx-auto grid gap-3 sm:gap-4 ${gridClass}`}>
           {cards.map((card) => {
@@ -271,7 +261,6 @@ export function MemoryGame({
                 aria-label={isFaceUp ? card.word : '翻开卡片'}
               >
                 <div className={`card-inner ${isFaceUp ? 'is-flipped' : ''}`}>
-                  {/* Card Back */}
                   <div
                     className={`card-face card-face-back rounded-3xl bg-gradient-to-br ${theme.cardBg} border-4 border-white shadow-md flex items-center justify-center`}
                   >
@@ -283,7 +272,6 @@ export function MemoryGame({
                     </div>
                   </div>
 
-                  {/* Card Front */}
                   <div
                     className={`card-face card-face-front rounded-3xl bg-white border-4 shadow-md flex flex-col items-center justify-center p-2 transition-colors ${
                       card.isMatched ? 'border-emerald-400 bg-emerald-50/40' : 'border-amber-200'

@@ -1,12 +1,10 @@
-import { ALL_WORDS } from '../data/themes';
-
 const PHRASE_URLS = {
-  great: '/audio/great.mp3',
-  awesome: '/audio/awesome.mp3',
-  yay: '/audio/yay.mp3',
-  oops: '/audio/oops.mp3',
-  new_sticker: '/audio/new_sticker.mp3',
-  lets_play: '/audio/lets_play.mp3',
+  great: '/audio/phrases/great.mp3',
+  awesome: '/audio/phrases/awesome.mp3',
+  yay: '/audio/phrases/yay.mp3',
+  oops: '/audio/phrases/oops.mp3',
+  new_sticker: '/audio/phrases/new_sticker.mp3',
+  lets_play: '/audio/phrases/lets_play.mp3',
 } as const;
 
 export type PhraseKey = keyof typeof PHRASE_URLS;
@@ -17,7 +15,7 @@ class AudioEngine {
   private loadingPromises = new Map<string, Promise<AudioBuffer | null>>();
   private activeSpeechSource: AudioBufferSourceNode | null = null;
   private activeHtmlAudio: HTMLAudioElement | null = null;
-  private preloaded = false;
+  private phrasesPreloaded = false;
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
@@ -46,7 +44,6 @@ class AudioEngine {
       }
     }
 
-    // Play silent 1-sample buffer to fully unlock iOS Web Audio
     try {
       const buffer = ctx.createBuffer(1, 1, 22050);
       const source = ctx.createBufferSource();
@@ -57,12 +54,9 @@ class AudioEngine {
       // Ignore
     }
 
-    if (!this.preloaded) {
-      this.preloaded = true;
-      this.preloadUrls([
-        ...Object.values(PHRASE_URLS),
-        ...ALL_WORDS.map((w) => w.audioUrl),
-      ]);
+    if (!this.phrasesPreloaded) {
+      this.phrasesPreloaded = true;
+      this.preloadUrls(Object.values(PHRASE_URLS));
     }
   }
 
@@ -149,14 +143,12 @@ class AudioEngine {
       }
     }
 
-    // Fallback 1: HTMLAudioElement
     try {
       const audio = new Audio(url);
       this.activeHtmlAudio = audio;
       await audio.play();
       return;
     } catch {
-      // Fallback 2: Web Speech API
       if (fallbackText && typeof window !== 'undefined' && 'speechSynthesis' in window) {
         try {
           window.speechSynthesis.cancel();
@@ -174,8 +166,6 @@ class AudioEngine {
   async playPhrase(key: PhraseKey): Promise<void> {
     await this.playVoiceUrl(PHRASE_URLS[key]);
   }
-
-  // === Synthesized Zero-Latency Sound Effects ===
 
   playFlipSfx(enabled: boolean): void {
     if (!enabled) return;
@@ -201,7 +191,7 @@ class AudioEngine {
     const ctx = this.ensureContext();
     if (!ctx) return;
 
-    const notes = [523.25, 659.25, 783.99]; // C5 - E5 - G5
+    const notes = [523.25, 659.25, 783.99];
     const now = ctx.currentTime;
     notes.forEach((freq, idx) => {
       const start = now + idx * 0.075;
@@ -242,7 +232,7 @@ class AudioEngine {
     const ctx = this.ensureContext();
     if (!ctx) return;
 
-    const melody = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+    const melody = [523.25, 659.25, 783.99, 1046.5];
     const now = ctx.currentTime;
     melody.forEach((freq, idx) => {
       const start = now + idx * 0.1;

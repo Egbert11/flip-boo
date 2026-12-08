@@ -1,0 +1,18 @@
+{
+  "unitId": "g12-u1",
+  "title": "Unit 1 社会议题与思辨",
+  "words": [
+    { "id": "g12-perspective", "word": "perspective", "phonetic": "/pəˈspektɪv/", "pos": "n.", "zh": "视角；观点", "example": "View the issue from a global perspective.", "audioUrl": "/audio/k12/perspective.mp3" },
+    { "id": "g12-sustainable", "word": "sustainable", "phonetic": "/səˈsteɪnəbl/", "pos": "adj.", "zh": "可持续的", "example": "Solar power offers a sustainable future.", "audioUrl": "/audio/k12/sustainable.mp3" },
+    { "id": "g12-consequence", "word": "consequence", "phonetic": "/ˈkɒnsɪkwəns/", "pos": "n.", "zh": "结果；后果", "example": "Consider every consequence before acting.", "audioUrl": "/audio/k12/consequence.mp3" },
+    { "id": "g12-contribute", "word": "contribute", "phonetic": "/kənˈtrɪbjuːt/", "pos": "v.", "zh": "贡献；促进", "example": "Small habits contribute to big changes.", "audioUrl": "/audio/k12/contribute.mp3" },
+    { "id": "g12-essential", "word": "essential", "phonetic": "/ɪˈsenʃl/", "pos": "adj.", "zh": "必不可少的", "example": "Critical thinking is essential today.", "audioUrl": "/audio/k12/essential.mp3" },
+    { "id": "g12-emphasize", "word": "emphasize", "phonetic": "/ˈemfəsaɪz/", "pos": "v.", "zh": "强调", "example": "The report emphasizes lifelong learning.", "audioUrl": "/audio/k12/emphasize.mp3" },
+    { "id": "g12-acknowledge", "word": "acknowledge", "phonetic": "/əkˈnɒlɪdʒ/", "pos": "v.", "zh": "承认；致谢", "example": "We acknowledge different viewpoints.", "audioUrl": "/audio/k12/acknowledge.mp3" },
+    { "id": "g12-integrate", "word": "integrate", "phonetic": "/ˈɪntɪɡreɪt/", "pos": "v.", "zh": "整合；融入", "example": "Integrate theory with real practice.", "audioUrl": "/audio/k12/integrate.mp3" },
+    { "id": "g12-phenomenon", "word": "phenomenon", "phonetic": "/fəˈnɒmɪnən/", "pos": "n.", "zh": "现象", "example": "AI learning is a growing phenomenon.", "audioUrl": "/audio/k12/phenomenon.mp3" },
+    { "id": "g12-distinguish", "word": "distinguish", "phonetic": "/dɪˈstɪŋɡwɪʃ/", "pos": "v.", "zh": "区分；辨别", "example": "Distinguish facts from opinions.", "audioUrl": "/audio/k12/distinguish.mp3" },
+    { "id": "g12-evaluate", "word": "evaluate", "phonetic": "/ɪˈvæljueɪt/", "pos": "v.", "zh": "评估；评价", "example": "Evaluate the result objectively.", "audioUrl": "/audio/k12/evaluate.mp3" },
+    { "id": "g12-advocate", "word": "advocate", "phonetic": "/ˈædvəkeɪt/", "pos": "v./n.", "zh": "提倡；拥护者", "example": "Experts advocate balanced screen time.", "audioUrl": "/audio/k12/advocate.mp3" }
+  ]
+}

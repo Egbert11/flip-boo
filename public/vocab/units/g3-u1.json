@@ -1,0 +1,18 @@
+{
+  "unitId": "g3-u1",
+  "title": "Unit 1 星期与方位",
+  "words": [
+    { "id": "g3-monday", "word": "Monday", "phonetic": "/ˈmʌndeɪ/", "pos": "n.", "zh": "星期一", "example": "We have art on Monday.", "audioUrl": "/audio/k12/monday.mp3" },
+    { "id": "g3-tuesday", "word": "Tuesday", "phonetic": "/ˈtjuːzdeɪ/", "pos": "n.", "zh": "星期二", "example": "Today is Tuesday.", "audioUrl": "/audio/k12/tuesday.mp3" },
+    { "id": "g3-wednesday", "word": "Wednesday", "phonetic": "/ˈwenzdeɪ/", "pos": "n.", "zh": "星期三", "example": "See you on Wednesday.", "audioUrl": "/audio/k12/wednesday.mp3" },
+    { "id": "g3-thursday", "word": "Thursday", "phonetic": "/ˈθɜːzdeɪ/", "pos": "n.", "zh": "星期四", "example": "We play football on Thursday.", "audioUrl": "/audio/k12/thursday.mp3" },
+    { "id": "g3-friday", "word": "Friday", "phonetic": "/ˈfraɪdeɪ/", "pos": "n.", "zh": "星期五", "example": "Happy Friday!", "audioUrl": "/audio/k12/friday.mp3" },
+    { "id": "g3-saturday", "word": "Saturday", "phonetic": "/ˈsætədeɪ/", "pos": "n.", "zh": "星期六", "example": "Let's visit the zoo on Saturday.", "audioUrl": "/audio/k12/saturday.mp3" },
+    { "id": "g3-sunday", "word": "Sunday", "phonetic": "/ˈsʌndeɪ/", "pos": "n.", "zh": "星期日", "example": "Sunday is a family day.", "audioUrl": "/audio/k12/sunday.mp3" },
+    { "id": "g3-morning", "word": "morning", "phonetic": "/ˈmɔːnɪŋ/", "pos": "n.", "zh": "早晨；上午", "example": "Good morning, everyone!", "audioUrl": "/audio/k12/morning.mp3" },
+    { "id": "g3-afternoon", "word": "afternoon", "phonetic": "/ˌɑːftəˈnuːn/", "pos": "n.", "zh": "下午", "example": "We read books in the afternoon.", "audioUrl": "/audio/k12/afternoon.mp3" },
+    { "id": "g3-under", "word": "under", "phonetic": "/ˈʌndər/", "pos": "prep.", "zh": "在……下面", "example": "The cat is under the chair.", "audioUrl": "/audio/k12/under.mp3" },
+    { "id": "g3-behind", "word": "behind", "phonetic": "/bɪˈhaɪnd/", "pos": "prep.", "zh": "在……后面", "example": "He is hiding behind the tree.", "audioUrl": "/audio/k12/behind.mp3" },
+    { "id": "g3-between", "word": "between", "phonetic": "/bɪˈtwiːn/", "pos": "prep.", "zh": "在……之间", "example": "The park is between two streets.", "audioUrl": "/audio/k12/between.mp3" }
+  ]
+}
