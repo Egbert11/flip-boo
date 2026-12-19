@@ -104,7 +104,7 @@ export function MemoryGame({
   };
 
   const handleCardTap = (card: MemoryCard) => {
-    void audioEngine.unlock();
+    void audioEngine.unlock(false);
 
     if (card.isMatched) {
       void audioEngine.playBilingualVoice(card.audioUrl, card.word, card.zh);

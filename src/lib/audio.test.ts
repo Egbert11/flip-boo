@@ -12,6 +12,37 @@ describe('deriveZhAudioUrl', () => {
 describe('playBilingualVoice', () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('plays English then Chinese using a single reusable HTMLAudioElement', async () => {
+    const createdInstances: MockAudio[] = [];
+    const playedSrcs: string[] = [];
+
+    class MockAudio {
+      src = '';
+      preload = '';
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor() {
+        createdInstances.push(this);
+      }
+      setAttribute = vi.fn();
+      load = vi.fn();
+      pause = vi.fn();
+      play = vi.fn(() => {
+        playedSrcs.push(this.src);
+        queueMicrotask(() => this.onended?.());
+        return Promise.resolve();
+      });
+    }
+
+    vi.stubGlobal('Audio', MockAudio);
+
+    await audioEngine.playBilingualVoice('/audio/prek/car.mp3', 'Car', '小汽车');
+
+    expect(createdInstances).toHaveLength(1);
+    expect(playedSrcs).toEqual(['/audio/prek/car.mp3', '/audio/prek-zh/car.mp3']);
   });
 
   it('speaks English then Chinese sequentially when audio assets fall back to speechSynthesis', async () => {

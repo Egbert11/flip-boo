@@ -89,11 +89,10 @@ export function ReviewBook({
             >
               <button
                 type="button"
-                onClick={() =>
-                  void audioEngine
-                    .unlock()
-                    .then(() => audioEngine.playBilingualVoice(word.audioUrl, word.word, word.zh))
-                }
+                onClick={() => {
+                  void audioEngine.unlock(false);
+                  void audioEngine.playBilingualVoice(word.audioUrl, word.word, word.zh);
+                }}
                 className="flex-1 text-left cursor-pointer"
               >
                 <div className="flex items-center gap-2">

@@ -10,6 +10,21 @@ const PHRASE_URLS = {
 export type PhraseKey = keyof typeof PHRASE_URLS;
 
 const BILINGUAL_GAP_MS = 200;
+// Tiny silent WAV used to unlock a single reusable HTMLAudioElement inside a user gesture on iOS Safari.
+const SILENT_WAV_DATA_URI =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+function ensurePlaybackAudioSession(): void {
+  if (typeof navigator === 'undefined') return;
+  const nav = navigator as Navigator & { audioSession?: { type: string } };
+  if (nav.audioSession && nav.audioSession.type !== 'playback') {
+    try {
+      nav.audioSession.type = 'playback';
+    } catch {
+      // Ignore unsupported audioSession mutation
+    }
+  }
+}
 
 /**
  * Derive the matching Chinese MP3 URL from an English word audio URL.
@@ -30,12 +45,14 @@ class AudioEngine {
   private loadingPromises = new Map<string, Promise<AudioBuffer | null>>();
   private activeSpeechSource: AudioBufferSourceNode | null = null;
   private activeSpeechCancel: (() => void) | null = null;
-  private activeHtmlAudio: HTMLAudioElement | null = null;
+  private sharedAudio: HTMLAudioElement | null = null;
+  private sharedAudioUnlocked = false;
   private speechGeneration = 0;
   private phrasesPreloaded = false;
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
+    ensurePlaybackAudioSession();
     if (!this.ctx) {
       const AudioCtx =
         window.AudioContext ||
@@ -46,20 +63,48 @@ class AudioEngine {
     return this.ctx;
   }
 
-  /**
-   * Must be called inside a user gesture handler (tap/click) on iPad Safari.
-   */
-  async unlock(): Promise<void> {
-    const ctx = this.ensureContext();
-    if (!ctx) return;
+  private ensureSharedAudio(): HTMLAudioElement | null {
+    if (typeof Audio === 'undefined') return null;
+    if (!this.sharedAudio) {
+      const audio = new Audio();
+      audio.preload = 'auto';
+      audio.setAttribute('playsinline', '');
+      this.sharedAudio = audio;
+    }
+    return this.sharedAudio;
+  }
 
-    if (ctx.state === 'suspended') {
+  /**
+   * Must be called synchronously inside a user gesture handler (tap/click) on iPad Safari.
+   */
+  unlock(primeHtmlAudio = true): Promise<void> {
+    ensurePlaybackAudioSession();
+
+    const audio = this.ensureSharedAudio();
+    if (primeHtmlAudio && audio && !this.sharedAudioUnlocked) {
+      this.sharedAudioUnlocked = true;
       try {
-        await ctx.resume();
+        audio.src = SILENT_WAV_DATA_URI;
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          void p.catch(() => {
+            this.sharedAudioUnlocked = false;
+          });
+        }
       } catch {
-        // Ignore resume failure outside gesture
+        this.sharedAudioUnlocked = false;
       }
     }
+
+    const ctx = this.ensureContext();
+    if (!ctx) return Promise.resolve();
+
+    const resumePromise =
+      ctx.state === 'suspended'
+        ? ctx.resume().catch(() => {
+            // Ignore resume failure outside gesture
+          })
+        : Promise.resolve();
 
     try {
       const buffer = ctx.createBuffer(1, 1, 22050);
@@ -75,6 +120,8 @@ class AudioEngine {
       this.phrasesPreloaded = true;
       this.preloadUrls(Object.values(PHRASE_URLS));
     }
+
+    return resumePromise;
   }
 
   preloadUrls(urls: string[]): void {
@@ -139,15 +186,17 @@ class AudioEngine {
       }
       this.activeSpeechSource = null;
     }
-    if (this.activeHtmlAudio) {
+
+    if (this.sharedAudio) {
       try {
-        this.activeHtmlAudio.pause();
-        this.activeHtmlAudio.currentTime = 0;
+        this.sharedAudio.onended = null;
+        this.sharedAudio.onerror = null;
+        this.sharedAudio.pause();
       } catch {
         // Ignore
       }
-      this.activeHtmlAudio = null;
     }
+
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
@@ -157,6 +206,132 @@ class AudioEngine {
     }
   }
 
+  private playWithSharedAudio(url: string, generation: number): Promise<boolean> {
+    if (typeof Audio === 'undefined') {
+      return Promise.resolve(false);
+    }
+    const audio = this.ensureSharedAudio();
+    if (!audio || generation !== this.speechGeneration) {
+      return Promise.resolve(false);
+    }
+
+    return new Promise<boolean>((resolve) => {
+      let settled = false;
+      const finish = (completed: boolean) => {
+        if (settled) return;
+        settled = true;
+        audio.onended = null;
+        audio.onerror = null;
+        if (this.activeSpeechCancel === cancel) {
+          this.activeSpeechCancel = null;
+        }
+        resolve(completed);
+      };
+
+      const cancel = () => finish(false);
+      this.activeSpeechCancel = cancel;
+
+      try {
+        audio.onended = () => finish(generation === this.speechGeneration);
+        audio.onerror = () => finish(false);
+        audio.src = url;
+        const playPromise = audio.play();
+        this.sharedAudioUnlocked = true;
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.catch(() => finish(false));
+        }
+      } catch {
+        finish(false);
+      }
+    });
+  }
+
+  private async playWithAudioBuffer(url: string, generation: number): Promise<boolean> {
+    const ctx = this.ensureContext();
+    if (!ctx || generation !== this.speechGeneration) return false;
+
+    if (ctx.state === 'suspended') {
+      try {
+        await ctx.resume();
+      } catch {
+        // Ignore
+      }
+    }
+
+    const buffer = await this.loadBuffer(url);
+    if (generation !== this.speechGeneration) return false;
+    if (!buffer || ctx.state !== 'running') return false;
+
+    return await new Promise<boolean>((resolve) => {
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+
+      let settled = false;
+      const finish = (completed: boolean) => {
+        if (settled) return;
+        settled = true;
+        if (this.activeSpeechSource === source) {
+          this.activeSpeechSource = null;
+        }
+        if (this.activeSpeechCancel === cancel) {
+          this.activeSpeechCancel = null;
+        }
+        resolve(completed);
+      };
+
+      const cancel = () => finish(false);
+      this.activeSpeechSource = source;
+      this.activeSpeechCancel = cancel;
+      source.onended = () => finish(generation === this.speechGeneration);
+
+      try {
+        source.start(0);
+      } catch {
+        finish(false);
+      }
+    });
+  }
+
+  private playWithSpeechSynthesis(
+    fallbackText: string,
+    fallbackLang: string,
+    generation: number,
+  ): Promise<boolean> {
+    if (
+      generation !== this.speechGeneration ||
+      typeof window === 'undefined' ||
+      !('speechSynthesis' in window)
+    ) {
+      return Promise.resolve(false);
+    }
+
+    return new Promise<boolean>((resolve) => {
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(fallbackText);
+        utter.lang = fallbackLang;
+        utter.rate = 0.9;
+        let settled = false;
+        const finish = (completed: boolean) => {
+          if (settled) return;
+          settled = true;
+          if (this.activeSpeechCancel === cancel) {
+            this.activeSpeechCancel = null;
+          }
+          resolve(completed);
+        };
+        const cancel = () => finish(false);
+        this.activeSpeechCancel = cancel;
+        utter.onend = () => finish(generation === this.speechGeneration);
+        utter.onerror = () => finish(false);
+        window.speechSynthesis.speak(utter);
+      } catch {
+        resolve(false);
+      }
+    });
+  }
+
   private async playSingleClip(
     url: string | null,
     fallbackText: string | undefined,
@@ -164,119 +339,25 @@ class AudioEngine {
     generation: number,
   ): Promise<boolean> {
     if (generation !== this.speechGeneration) return false;
+    ensurePlaybackAudioSession();
 
-    const ctx = this.ensureContext();
-    if (url && ctx) {
-      if (ctx.state === 'suspended') {
-        try {
-          await ctx.resume();
-        } catch {
-          // Ignore
-        }
-      }
-
-      const buffer = await this.loadBuffer(url);
-      if (generation !== this.speechGeneration) return false;
-
-      if (buffer && ctx.state === 'running') {
-        return await new Promise<boolean>((resolve) => {
-          const source = ctx.createBufferSource();
-          source.buffer = buffer;
-          source.connect(ctx.destination);
-
-          let settled = false;
-          const finish = (completed: boolean) => {
-            if (settled) return;
-            settled = true;
-            if (this.activeSpeechSource === source) {
-              this.activeSpeechSource = null;
-            }
-            if (this.activeSpeechCancel === cancel) {
-              this.activeSpeechCancel = null;
-            }
-            resolve(completed);
-          };
-
-          const cancel = () => finish(false);
-          this.activeSpeechSource = source;
-          this.activeSpeechCancel = cancel;
-          source.onended = () => finish(generation === this.speechGeneration);
-
-          try {
-            source.start(0);
-          } catch {
-            finish(false);
-          }
-        });
-      }
-    }
-
+    // Primary path for speech MP3s: synchronous play() on a single reusable HTMLAudioElement.
+    // This routes through iOS/iPadOS media playback (audible even when the mute switch is on)
+    // and keeps the gesture unlock valid across sequential English -> Chinese clips.
     if (url) {
-      const htmlPlayed = await new Promise<boolean>((resolve) => {
-        if (generation !== this.speechGeneration) {
-          resolve(false);
-          return;
-        }
-        try {
-          const audio = new Audio(url);
-          let settled = false;
-          const finish = (completed: boolean) => {
-            if (settled) return;
-            settled = true;
-            audio.onended = null;
-            audio.onerror = null;
-            if (this.activeHtmlAudio === audio) {
-              this.activeHtmlAudio = null;
-            }
-            if (this.activeSpeechCancel === cancel) {
-              this.activeSpeechCancel = null;
-            }
-            resolve(completed);
-          };
-          const cancel = () => finish(false);
-          this.activeHtmlAudio = audio;
-          this.activeSpeechCancel = cancel;
-          audio.onended = () => finish(generation === this.speechGeneration);
-          audio.onerror = () => finish(false);
-          void audio.play().catch(() => finish(false));
-        } catch {
-          resolve(false);
-        }
-      });
-      if (htmlPlayed || generation !== this.speechGeneration) {
-        return htmlPlayed;
+      const htmlOk = await this.playWithSharedAudio(url, generation);
+      if (htmlOk || generation !== this.speechGeneration) {
+        return htmlOk;
+      }
+
+      const bufferOk = await this.playWithAudioBuffer(url, generation);
+      if (bufferOk || generation !== this.speechGeneration) {
+        return bufferOk;
       }
     }
 
-    if (fallbackText && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      return await new Promise<boolean>((resolve) => {
-        if (generation !== this.speechGeneration) {
-          resolve(false);
-          return;
-        }
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(fallbackText);
-          utter.lang = fallbackLang;
-          utter.rate = 0.9;
-          let settled = false;
-          const finish = (completed: boolean) => {
-            if (settled) return;
-            settled = true;
-            if (this.activeSpeechCancel === cancel) {
-              this.activeSpeechCancel = null;
-            }
-            resolve(completed);
-          };
-          const cancel = () => finish(false);
-          this.activeSpeechCancel = cancel;
-          utter.onend = () => finish(generation === this.speechGeneration);
-          utter.onerror = () => finish(false);
-          window.speechSynthesis.speak(utter);
-        } catch {
-          resolve(false);
-        }
-      });
+    if (fallbackText) {
+      return await this.playWithSpeechSynthesis(fallbackText, fallbackLang, generation);
     }
 
     return false;
@@ -286,11 +367,13 @@ class AudioEngine {
     if (generation !== this.speechGeneration) return false;
     return await new Promise<boolean>((resolve) => {
       let settled = false;
-      let timerId = 0;
+      let timerId: ReturnType<typeof setTimeout> | undefined;
       const finish = (completed: boolean) => {
         if (settled) return;
         settled = true;
-        window.clearTimeout(timerId);
+        if (timerId !== undefined) {
+          globalThis.clearTimeout(timerId);
+        }
         if (this.activeSpeechCancel === cancel) {
           this.activeSpeechCancel = null;
         }
@@ -298,7 +381,7 @@ class AudioEngine {
       };
       const cancel = () => finish(false);
       this.activeSpeechCancel = cancel;
-      timerId = window.setTimeout(() => finish(generation === this.speechGeneration), ms);
+      timerId = globalThis.setTimeout(() => finish(generation === this.speechGeneration), ms);
     });
   }
 
@@ -320,10 +403,6 @@ class AudioEngine {
     this.stopCurrentSpeech();
     const generation = this.speechGeneration;
     const resolvedZhUrl = zhUrl === undefined ? deriveZhAudioUrl(enUrl) : zhUrl;
-
-    if (resolvedZhUrl) {
-      void this.loadBuffer(resolvedZhUrl);
-    }
 
     const enOk = await this.playSingleClip(enUrl, enText, 'en-US', generation);
     if (!enOk || generation !== this.speechGeneration) return;

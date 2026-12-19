@@ -91,7 +91,7 @@ export function K12MatchGame({
   };
 
   const handleCardTap = (card: K12MatchCard) => {
-    void audioEngine.unlock();
+    void audioEngine.unlock(card.side === 'zh' && !card.isMatched);
 
     if (card.isMatched) {
       void audioEngine.playBilingualVoice(card.audioUrl, card.word, card.zh);

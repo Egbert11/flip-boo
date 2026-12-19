@@ -68,7 +68,8 @@ export default function App() {
   );
 
   const handleGreet = () => {
-    void audioEngine.unlock().then(() => audioEngine.playPhrase('lets_play'));
+    void audioEngine.unlock(false);
+    void audioEngine.playPhrase('lets_play');
   };
 
   const handleSelectStage = (stage: StageId) => {
@@ -187,7 +188,7 @@ export default function App() {
   };
 
   const handleTapSticker = (word: PreKWordItem) => {
-    void audioEngine.unlock();
+    void audioEngine.unlock(false);
     void audioEngine.playBilingualVoice(word.audioUrl, word.word, word.zh);
     setActiveStickerId(word.id);
     window.setTimeout(() => {

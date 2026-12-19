@@ -31,9 +31,8 @@ export function K12Flashcards({
   const isSaved = savedWordIds.has(current.id);
 
   const speakWord = () => {
-    void audioEngine
-      .unlock()
-      .then(() => audioEngine.playBilingualVoice(current.audioUrl, current.word, current.zh));
+    void audioEngine.unlock(false);
+    void audioEngine.playBilingualVoice(current.audioUrl, current.word, current.zh);
   };
 
   const goTo = (nextIdx: number) => {
@@ -41,9 +40,8 @@ export function K12Flashcards({
     setIndex(wrapped);
     const nextWord = words[wrapped];
     if (nextWord) {
-      void audioEngine
-        .unlock()
-        .then(() => audioEngine.playBilingualVoice(nextWord.audioUrl, nextWord.word, nextWord.zh));
+      void audioEngine.unlock(false);
+      void audioEngine.playBilingualVoice(nextWord.audioUrl, nextWord.word, nextWord.zh);
     }
   };
 
