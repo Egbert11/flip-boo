@@ -23,7 +23,7 @@ export function K12Flashcards({
   const current = words[index];
 
   useEffect(() => {
-    audioEngine.preloadUrls(words.map((w) => w.audioUrl));
+    audioEngine.preloadBilingualUrls(words.map((w) => w.audioUrl));
   }, [words]);
 
   if (!current) return null;
@@ -31,7 +31,9 @@ export function K12Flashcards({
   const isSaved = savedWordIds.has(current.id);
 
   const speakWord = () => {
-    void audioEngine.unlock().then(() => audioEngine.playVoiceUrl(current.audioUrl, current.word));
+    void audioEngine
+      .unlock()
+      .then(() => audioEngine.playBilingualVoice(current.audioUrl, current.word, current.zh));
   };
 
   const goTo = (nextIdx: number) => {
@@ -39,7 +41,9 @@ export function K12Flashcards({
     setIndex(wrapped);
     const nextWord = words[wrapped];
     if (nextWord) {
-      void audioEngine.unlock().then(() => audioEngine.playVoiceUrl(nextWord.audioUrl, nextWord.word));
+      void audioEngine
+        .unlock()
+        .then(() => audioEngine.playBilingualVoice(nextWord.audioUrl, nextWord.word, nextWord.zh));
     }
   };
 

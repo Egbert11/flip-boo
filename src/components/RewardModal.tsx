@@ -39,7 +39,7 @@ export function RewardModal({
 
   const handleOpenGift = () => {
     if (opened) {
-      void audioEngine.playVoiceUrl(rewardWord.audioUrl, rewardWord.word);
+      void audioEngine.playBilingualVoice(rewardWord.audioUrl, rewardWord.word, rewardWord.zh);
       return;
     }
     setOpened(true);
@@ -52,10 +52,10 @@ export function RewardModal({
     if (voiceFeedbackEnabled) {
       void audioEngine.playPhrase('new_sticker');
       window.setTimeout(() => {
-        void audioEngine.playVoiceUrl(rewardWord.audioUrl, rewardWord.word);
+        void audioEngine.playBilingualVoice(rewardWord.audioUrl, rewardWord.word, rewardWord.zh);
       }, 1500);
     } else {
-      void audioEngine.playVoiceUrl(rewardWord.audioUrl, rewardWord.word);
+      void audioEngine.playBilingualVoice(rewardWord.audioUrl, rewardWord.word, rewardWord.zh);
     }
   };
 
@@ -97,7 +97,9 @@ export function RewardModal({
 
             <button
               type="button"
-              onClick={() => void audioEngine.playVoiceUrl(rewardWord.audioUrl, rewardWord.word)}
+              onClick={() =>
+                void audioEngine.playBilingualVoice(rewardWord.audioUrl, rewardWord.word, rewardWord.zh)
+              }
               className="mx-auto w-44 h-44 rounded-3xl bg-gradient-to-b from-amber-50 to-white border-4 border-amber-300 shadow-lg flex flex-col items-center justify-center p-3 animate-pop-in active:scale-95 transition-transform cursor-pointer"
             >
               <WordIllustration wordId={rewardWord.id} className="w-28 h-28" />

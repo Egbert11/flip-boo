@@ -90,7 +90,9 @@ export function ReviewBook({
               <button
                 type="button"
                 onClick={() =>
-                  void audioEngine.unlock().then(() => audioEngine.playVoiceUrl(word.audioUrl, word.word))
+                  void audioEngine
+                    .unlock()
+                    .then(() => audioEngine.playBilingualVoice(word.audioUrl, word.word, word.zh))
                 }
                 className="flex-1 text-left cursor-pointer"
               >

@@ -43,6 +43,7 @@ export default defineConfig({
         globPatterns: [
           '**/*.{js,css,html,svg,png}',
           'audio/prek/*.mp3',
+          'audio/prek-zh/*.mp3',
           'audio/phrases/*.mp3',
           'vocab/catalog.json',
         ],
@@ -60,7 +61,7 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: /\/audio\/k12\/.*\.mp3$/,
+            urlPattern: /\/audio\/k12(?:-zh)?\/.*\.mp3$/,
             handler: 'CacheFirst',
             options: {
               cacheName: 'k12-audio-cache',

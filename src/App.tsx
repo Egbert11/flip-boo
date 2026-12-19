@@ -188,7 +188,7 @@ export default function App() {
 
   const handleTapSticker = (word: PreKWordItem) => {
     void audioEngine.unlock();
-    void audioEngine.playVoiceUrl(word.audioUrl, word.word);
+    void audioEngine.playBilingualVoice(word.audioUrl, word.word, word.zh);
     setActiveStickerId(word.id);
     window.setTimeout(() => {
       setActiveStickerId((current) => (current === word.id ? null : current));

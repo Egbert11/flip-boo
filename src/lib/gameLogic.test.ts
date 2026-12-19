@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ALL_PREK_WORDS, PREK_THEMES } from '../data/prekThemes';
+import { deriveZhAudioUrl } from './audio';
 import type { CatalogData, K12UnitData } from './vocabLoader';
 import {
   calculateStars,
@@ -21,6 +22,10 @@ describe('Pre-K 100-word curriculum and audio assets', () => {
       const relativeAudio = word.audioUrl.replace(/^\//, '');
       const fullPath = resolve(process.cwd(), 'public', relativeAudio);
       expect(existsSync(fullPath), `Missing Pre-K audio: ${fullPath}`).toBe(true);
+
+      const zhUrl = deriveZhAudioUrl(word.audioUrl)!;
+      const fullZhPath = resolve(process.cwd(), 'public', zhUrl.replace(/^\//, ''));
+      expect(existsSync(fullZhPath), `Missing Pre-K zh audio: ${fullZhPath}`).toBe(true);
     }
   });
 });
@@ -48,6 +53,10 @@ describe('MOE K12 catalog, units, and audio assets', () => {
         for (const word of unitData.words) {
           const mp3Path = resolve(process.cwd(), 'public', word.audioUrl.replace(/^\//, ''));
           expect(existsSync(mp3Path), `Missing K12 audio: ${mp3Path}`).toBe(true);
+
+          const zhUrl = deriveZhAudioUrl(word.audioUrl)!;
+          const zhMp3Path = resolve(process.cwd(), 'public', zhUrl.replace(/^\//, ''));
+          expect(existsSync(zhMp3Path), `Missing K12 zh audio: ${zhMp3Path}`).toBe(true);
         }
       }
     }

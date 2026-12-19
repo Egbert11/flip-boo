@@ -9,12 +9,29 @@ const PHRASE_URLS = {
 
 export type PhraseKey = keyof typeof PHRASE_URLS;
 
+const BILINGUAL_GAP_MS = 200;
+
+/**
+ * Derive the matching Chinese MP3 URL from an English word audio URL.
+ */
+export function deriveZhAudioUrl(enUrl: string): string | null {
+  if (enUrl.includes('/audio/prek/')) {
+    return enUrl.replace('/audio/prek/', '/audio/prek-zh/');
+  }
+  if (enUrl.includes('/audio/k12/')) {
+    return enUrl.replace('/audio/k12/', '/audio/k12-zh/');
+  }
+  return null;
+}
+
 class AudioEngine {
   private ctx: AudioContext | null = null;
   private buffers = new Map<string, AudioBuffer>();
   private loadingPromises = new Map<string, Promise<AudioBuffer | null>>();
   private activeSpeechSource: AudioBufferSourceNode | null = null;
+  private activeSpeechCancel: (() => void) | null = null;
   private activeHtmlAudio: HTMLAudioElement | null = null;
+  private speechGeneration = 0;
   private phrasesPreloaded = false;
 
   private ensureContext(): AudioContext | null {
@@ -66,6 +83,18 @@ class AudioEngine {
     }
   }
 
+  preloadBilingualUrls(enUrls: string[]): void {
+    const allUrls: string[] = [];
+    for (const url of enUrls) {
+      allUrls.push(url);
+      const zhUrl = deriveZhAudioUrl(url);
+      if (zhUrl) {
+        allUrls.push(zhUrl);
+      }
+    }
+    this.preloadUrls(allUrls);
+  }
+
   private async loadBuffer(url: string): Promise<AudioBuffer | null> {
     const cached = this.buffers.get(url);
     if (cached) return cached;
@@ -95,6 +124,13 @@ class AudioEngine {
   }
 
   private stopCurrentSpeech(): void {
+    this.speechGeneration += 1;
+
+    if (this.activeSpeechCancel) {
+      this.activeSpeechCancel();
+      this.activeSpeechCancel = null;
+    }
+
     if (this.activeSpeechSource) {
       try {
         this.activeSpeechSource.stop();
@@ -112,13 +148,25 @@ class AudioEngine {
       }
       this.activeHtmlAudio = null;
     }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore
+      }
+    }
   }
 
-  async playVoiceUrl(url: string, fallbackText?: string): Promise<void> {
-    const ctx = this.ensureContext();
-    this.stopCurrentSpeech();
+  private async playSingleClip(
+    url: string | null,
+    fallbackText: string | undefined,
+    fallbackLang: string,
+    generation: number,
+  ): Promise<boolean> {
+    if (generation !== this.speechGeneration) return false;
 
-    if (ctx) {
+    const ctx = this.ensureContext();
+    if (url && ctx) {
       if (ctx.state === 'suspended') {
         try {
           await ctx.resume();
@@ -128,39 +176,162 @@ class AudioEngine {
       }
 
       const buffer = await this.loadBuffer(url);
+      if (generation !== this.speechGeneration) return false;
+
       if (buffer && ctx.state === 'running') {
-        const source = ctx.createBufferSource();
-        source.buffer = buffer;
-        source.connect(ctx.destination);
-        source.onended = () => {
-          if (this.activeSpeechSource === source) {
-            this.activeSpeechSource = null;
+        return await new Promise<boolean>((resolve) => {
+          const source = ctx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(ctx.destination);
+
+          let settled = false;
+          const finish = (completed: boolean) => {
+            if (settled) return;
+            settled = true;
+            if (this.activeSpeechSource === source) {
+              this.activeSpeechSource = null;
+            }
+            if (this.activeSpeechCancel === cancel) {
+              this.activeSpeechCancel = null;
+            }
+            resolve(completed);
+          };
+
+          const cancel = () => finish(false);
+          this.activeSpeechSource = source;
+          this.activeSpeechCancel = cancel;
+          source.onended = () => finish(generation === this.speechGeneration);
+
+          try {
+            source.start(0);
+          } catch {
+            finish(false);
           }
-        };
-        this.activeSpeechSource = source;
-        source.start(0);
-        return;
+        });
       }
     }
 
-    try {
-      const audio = new Audio(url);
-      this.activeHtmlAudio = audio;
-      await audio.play();
-      return;
-    } catch {
-      if (fallbackText && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (url) {
+      const htmlPlayed = await new Promise<boolean>((resolve) => {
+        if (generation !== this.speechGeneration) {
+          resolve(false);
+          return;
+        }
+        try {
+          const audio = new Audio(url);
+          let settled = false;
+          const finish = (completed: boolean) => {
+            if (settled) return;
+            settled = true;
+            audio.onended = null;
+            audio.onerror = null;
+            if (this.activeHtmlAudio === audio) {
+              this.activeHtmlAudio = null;
+            }
+            if (this.activeSpeechCancel === cancel) {
+              this.activeSpeechCancel = null;
+            }
+            resolve(completed);
+          };
+          const cancel = () => finish(false);
+          this.activeHtmlAudio = audio;
+          this.activeSpeechCancel = cancel;
+          audio.onended = () => finish(generation === this.speechGeneration);
+          audio.onerror = () => finish(false);
+          void audio.play().catch(() => finish(false));
+        } catch {
+          resolve(false);
+        }
+      });
+      if (htmlPlayed || generation !== this.speechGeneration) {
+        return htmlPlayed;
+      }
+    }
+
+    if (fallbackText && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      return await new Promise<boolean>((resolve) => {
+        if (generation !== this.speechGeneration) {
+          resolve(false);
+          return;
+        }
         try {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(fallbackText);
-          utter.lang = 'en-US';
+          utter.lang = fallbackLang;
           utter.rate = 0.9;
+          let settled = false;
+          const finish = (completed: boolean) => {
+            if (settled) return;
+            settled = true;
+            if (this.activeSpeechCancel === cancel) {
+              this.activeSpeechCancel = null;
+            }
+            resolve(completed);
+          };
+          const cancel = () => finish(false);
+          this.activeSpeechCancel = cancel;
+          utter.onend = () => finish(generation === this.speechGeneration);
+          utter.onerror = () => finish(false);
           window.speechSynthesis.speak(utter);
         } catch {
-          // Ignore
+          resolve(false);
         }
-      }
+      });
     }
+
+    return false;
+  }
+
+  private async waitInterruptible(ms: number, generation: number): Promise<boolean> {
+    if (generation !== this.speechGeneration) return false;
+    return await new Promise<boolean>((resolve) => {
+      let settled = false;
+      let timerId = 0;
+      const finish = (completed: boolean) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timerId);
+        if (this.activeSpeechCancel === cancel) {
+          this.activeSpeechCancel = null;
+        }
+        resolve(completed);
+      };
+      const cancel = () => finish(false);
+      this.activeSpeechCancel = cancel;
+      timerId = window.setTimeout(() => finish(generation === this.speechGeneration), ms);
+    });
+  }
+
+  async playVoiceUrl(url: string, fallbackText?: string): Promise<void> {
+    this.stopCurrentSpeech();
+    const generation = this.speechGeneration;
+    await this.playSingleClip(url, fallbackText, 'en-US', generation);
+  }
+
+  /**
+   * Play English word pronunciation followed by its Chinese meaning after a short pause.
+   */
+  async playBilingualVoice(
+    enUrl: string,
+    enText: string,
+    zhText: string,
+    zhUrl?: string | null,
+  ): Promise<void> {
+    this.stopCurrentSpeech();
+    const generation = this.speechGeneration;
+    const resolvedZhUrl = zhUrl === undefined ? deriveZhAudioUrl(enUrl) : zhUrl;
+
+    if (resolvedZhUrl) {
+      void this.loadBuffer(resolvedZhUrl);
+    }
+
+    const enOk = await this.playSingleClip(enUrl, enText, 'en-US', generation);
+    if (!enOk || generation !== this.speechGeneration) return;
+
+    const gapOk = await this.waitInterruptible(BILINGUAL_GAP_MS, generation);
+    if (!gapOk || generation !== this.speechGeneration) return;
+
+    await this.playSingleClip(resolvedZhUrl, zhText, 'zh-CN', generation);
   }
 
   async playPhrase(key: PhraseKey): Promise<void> {

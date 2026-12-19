@@ -63,7 +63,7 @@ export function MemoryGame({
   }, []);
 
   useEffect(() => {
-    audioEngine.preloadUrls(theme.words.map((w) => w.audioUrl));
+    audioEngine.preloadBilingualUrls(theme.words.map((w) => w.audioUrl));
     if (settings.previewAtStart) {
       schedule(() => {
         setIsPreviewing(false);
@@ -107,19 +107,19 @@ export function MemoryGame({
     void audioEngine.unlock();
 
     if (card.isMatched) {
-      void audioEngine.playVoiceUrl(card.audioUrl, card.word);
+      void audioEngine.playBilingualVoice(card.audioUrl, card.word, card.zh);
       return;
     }
 
     if (isPreviewing || isChecking || rewardState) return;
 
     if (flippedUids.includes(card.uid)) {
-      void audioEngine.playVoiceUrl(card.audioUrl, card.word);
+      void audioEngine.playBilingualVoice(card.audioUrl, card.word, card.zh);
       return;
     }
 
     audioEngine.playFlipSfx(settings.sfxEnabled);
-    void audioEngine.playVoiceUrl(card.audioUrl, card.word);
+    void audioEngine.playBilingualVoice(card.audioUrl, card.word, card.zh);
 
     const nextFlipped = [...flippedUids, card.uid];
     setFlippedUids(nextFlipped);
@@ -143,7 +143,7 @@ export function MemoryGame({
           const phrase = PRAISE_PHRASES[Math.floor(Math.random() * PRAISE_PHRASES.length)];
           schedule(() => {
             void audioEngine.playPhrase(phrase);
-          }, 260);
+          }, 1250);
         }
 
         const updatedCards = cards.map((c) =>

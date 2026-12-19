@@ -56,7 +56,7 @@ export function K12MatchGame({
   }, []);
 
   useEffect(() => {
-    audioEngine.preloadUrls(words.map((w) => w.audioUrl));
+    audioEngine.preloadBilingualUrls(words.map((w) => w.audioUrl));
     if (settings.previewAtStart) {
       schedule(() => setIsPreviewing(false), 1800);
     }
@@ -94,7 +94,7 @@ export function K12MatchGame({
     void audioEngine.unlock();
 
     if (card.isMatched) {
-      void audioEngine.playVoiceUrl(card.audioUrl, card.word);
+      void audioEngine.playBilingualVoice(card.audioUrl, card.word, card.zh);
       return;
     }
 
@@ -133,10 +133,10 @@ export function K12MatchGame({
     ) {
       schedule(() => {
         audioEngine.playMatchSfx(settings.sfxEnabled);
-        void audioEngine.playVoiceUrl(firstCard.audioUrl, firstCard.word);
+        void audioEngine.playBilingualVoice(firstCard.audioUrl, firstCard.word, firstCard.zh);
         if (settings.voiceFeedbackEnabled && matchedPairCount + 1 < actualPairCount) {
           const phrase = PRAISE_PHRASES[Math.floor(Math.random() * PRAISE_PHRASES.length)];
-          schedule(() => void audioEngine.playPhrase(phrase), 750);
+          schedule(() => void audioEngine.playPhrase(phrase), 1700);
         }
 
         const updated = cards.map((c) =>
