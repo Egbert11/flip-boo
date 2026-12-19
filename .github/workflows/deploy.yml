@@ -55,5 +55,7 @@ jobs:
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -p "$SSH_PORT" -H "$SERVER_HOST" >> ~/.ssh/known_hosts
 
-          tar -czf - -C dist . | ssh -p "$SSH_PORT" -i ~/.ssh/id_deploy "$SERVER_USER@$SERVER_HOST" \
-            "mkdir -p '$SERVER_DEPLOY_PATH' && find '$SERVER_DEPLOY_PATH' -mindepth 1 -maxdepth 1 -exec rm -rf {} + && tar -xzf - -C '$SERVER_DEPLOY_PATH'"
+          tar -czf /tmp/dist.tar.gz -C dist .
+          scp -P "$SSH_PORT" -i ~/.ssh/id_deploy -o ServerAliveInterval=15 -o ServerAliveCountMax=4 /tmp/dist.tar.gz "$SERVER_USER@$SERVER_HOST:/tmp/flip-boo-dist.tar.gz"
+          ssh -p "$SSH_PORT" -i ~/.ssh/id_deploy -o ServerAliveInterval=15 -o ServerAliveCountMax=4 "$SERVER_USER@$SERVER_HOST" \
+            "TARGET='${SERVER_DEPLOY_PATH%/}' && STAGE=\"\${TARGET}.staging\" && OLD=\"\${TARGET}.old\" && mkdir -p \"\$(dirname \"\$TARGET\")\" && rm -rf \"\$STAGE\" \"\$OLD\" && mkdir -p \"\$STAGE\" && tar -xzf /tmp/flip-boo-dist.tar.gz -C \"\$STAGE\" && rm -f /tmp/flip-boo-dist.tar.gz && ([ ! -d \"\$TARGET\" ] || mv \"\$TARGET\" \"\$OLD\") && mv \"\$STAGE\" \"\$TARGET\" && rm -rf \"\$OLD\""
