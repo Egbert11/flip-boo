@@ -62,18 +62,30 @@ export function MemoryGame({
     return id;
   }, []);
 
+  const roundAudioUrls = useMemo(
+    () => Array.from(new Set(cards.map((c) => c.audioUrl))),
+    [cards],
+  );
+
   useEffect(() => {
-    audioEngine.preloadBilingualUrls(theme.words.map((w) => w.audioUrl));
+    audioEngine.preloadBilingualUrls(roundAudioUrls);
+  }, [roundAudioUrls]);
+
+  useEffect(() => {
     if (settings.previewAtStart) {
       schedule(() => {
         setIsPreviewing(false);
       }, 1500);
     }
-    return () => clearTimers();
+    return () => {
+      clearTimers();
+      audioEngine.stopSpeech();
+    };
   }, [theme, settings.previewAtStart, schedule, clearTimers]);
 
   const startNewRound = useCallback(() => {
     clearTimers();
+    audioEngine.stopSpeech();
     setCards(createDeck(theme, difficulty));
     setFlippedUids([]);
     setIsChecking(false);
@@ -141,9 +153,7 @@ export function MemoryGame({
         audioEngine.playMatchSfx(settings.sfxEnabled);
         if (settings.voiceFeedbackEnabled && matchedPairCount + 1 < pairCount) {
           const phrase = PRAISE_PHRASES[Math.floor(Math.random() * PRAISE_PHRASES.length)];
-          schedule(() => {
-            void audioEngine.playPhrase(phrase);
-          }, 1250);
+          void audioEngine.playPhraseAfterCurrent(phrase);
         }
 
         const updatedCards = cards.map((c) =>

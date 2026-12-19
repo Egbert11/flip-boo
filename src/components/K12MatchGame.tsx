@@ -136,7 +136,7 @@ export function K12MatchGame({
         void audioEngine.playBilingualVoice(firstCard.audioUrl, firstCard.word, firstCard.zh);
         if (settings.voiceFeedbackEnabled && matchedPairCount + 1 < actualPairCount) {
           const phrase = PRAISE_PHRASES[Math.floor(Math.random() * PRAISE_PHRASES.length)];
-          schedule(() => void audioEngine.playPhrase(phrase), 1700);
+          void audioEngine.playPhraseAfterCurrent(phrase);
         }
 
         const updated = cards.map((c) =>

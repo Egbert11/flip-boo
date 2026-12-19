@@ -9,13 +9,13 @@ describe('deriveZhAudioUrl', () => {
   });
 });
 
-describe('playBilingualVoice', () => {
+describe('playBilingualVoice & playPhraseThenBilingual', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
 
-  it('plays English then Chinese using a single reusable HTMLAudioElement', async () => {
+  it('plays English then Chinese back-to-back using a single reusable HTMLAudioElement', async () => {
     const createdInstances: MockAudio[] = [];
     const playedSrcs: string[] = [];
 
@@ -28,7 +28,6 @@ describe('playBilingualVoice', () => {
         createdInstances.push(this);
       }
       setAttribute = vi.fn();
-      load = vi.fn();
       pause = vi.fn();
       play = vi.fn(() => {
         playedSrcs.push(this.src);
@@ -40,9 +39,21 @@ describe('playBilingualVoice', () => {
     vi.stubGlobal('Audio', MockAudio);
 
     await audioEngine.playBilingualVoice('/audio/prek/car.mp3', 'Car', '小汽车');
+    await audioEngine.playPhraseThenBilingual(
+      'new_sticker',
+      '/audio/prek/dog.mp3',
+      'Dog',
+      '小狗',
+    );
 
     expect(createdInstances).toHaveLength(1);
-    expect(playedSrcs).toEqual(['/audio/prek/car.mp3', '/audio/prek-zh/car.mp3']);
+    expect(playedSrcs).toEqual([
+      '/audio/prek/car.mp3',
+      '/audio/prek-zh/car.mp3',
+      '/audio/phrases/new_sticker.mp3',
+      '/audio/prek/dog.mp3',
+      '/audio/prek-zh/dog.mp3',
+    ]);
   });
 
   it('speaks English then Chinese sequentially when audio assets fall back to speechSynthesis', async () => {

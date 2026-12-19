@@ -9,7 +9,15 @@ const PHRASE_URLS = {
 
 export type PhraseKey = keyof typeof PHRASE_URLS;
 
-const BILINGUAL_GAP_MS = 200;
+const PHRASE_TEXTS: Record<PhraseKey, string> = {
+  great: 'Great!',
+  awesome: 'Awesome!',
+  yay: 'Yay!',
+  oops: 'Oops, try again!',
+  new_sticker: 'You got a new sticker!',
+  lets_play: "Let's play!",
+};
+
 // Tiny silent WAV used to unlock a single reusable HTMLAudioElement inside a user gesture on iOS Safari.
 const SILENT_WAV_DATA_URI =
   'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
@@ -43,8 +51,11 @@ class AudioEngine {
   private ctx: AudioContext | null = null;
   private buffers = new Map<string, AudioBuffer>();
   private loadingPromises = new Map<string, Promise<AudioBuffer | null>>();
+  private objectUrls = new Map<string, string>();
+  private blobLoadingPromises = new Map<string, Promise<string | null>>();
   private activeSpeechSource: AudioBufferSourceNode | null = null;
   private activeSpeechCancel: (() => void) | null = null;
+  private activeSpeechPromise: Promise<void> = Promise.resolve();
   private sharedAudio: HTMLAudioElement | null = null;
   private sharedAudioUnlocked = false;
   private speechGeneration = 0;
@@ -124,9 +135,44 @@ class AudioEngine {
     return resumePromise;
   }
 
+  private async ensureObjectUrl(url: string): Promise<string | null> {
+    const cached = this.objectUrls.get(url);
+    if (cached) return cached;
+
+    if (
+      typeof fetch !== 'function' ||
+      typeof URL === 'undefined' ||
+      typeof URL.createObjectURL !== 'function'
+    ) {
+      return null;
+    }
+
+    const inFlight = this.blobLoadingPromises.get(url);
+    if (inFlight) return inFlight;
+
+    const promise = (async () => {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        const objUrl = URL.createObjectURL(blob);
+        this.objectUrls.set(url, objUrl);
+        return objUrl;
+      } catch {
+        return null;
+      } finally {
+        this.blobLoadingPromises.delete(url);
+      }
+    })();
+
+    this.blobLoadingPromises.set(url, promise);
+    return promise;
+  }
+
   preloadUrls(urls: string[]): void {
-    for (const url of urls) {
-      void this.loadBuffer(url);
+    const unique = new Set(urls);
+    for (const url of unique) {
+      void this.ensureObjectUrl(url);
     }
   }
 
@@ -168,6 +214,10 @@ class AudioEngine {
 
     this.loadingPromises.set(url, promise);
     return promise;
+  }
+
+  stopSpeech(): void {
+    this.stopCurrentSpeech();
   }
 
   private stopCurrentSpeech(): void {
@@ -215,6 +265,13 @@ class AudioEngine {
       return Promise.resolve(false);
     }
 
+    // Use in-memory Blob URL when already preloaded so playback starts instantaneously without HTTP stalls.
+    // Otherwise use the raw URL synchronously to preserve iPad Safari's user-gesture activation.
+    const playbackSrc = this.objectUrls.get(url) ?? url;
+    if (playbackSrc === url) {
+      void this.ensureObjectUrl(url);
+    }
+
     return new Promise<boolean>((resolve) => {
       let settled = false;
       const finish = (completed: boolean) => {
@@ -234,7 +291,7 @@ class AudioEngine {
       try {
         audio.onended = () => finish(generation === this.speechGeneration);
         audio.onerror = () => finish(false);
-        audio.src = url;
+        audio.src = playbackSrc;
         const playPromise = audio.play();
         this.sharedAudioUnlocked = true;
         if (playPromise && typeof playPromise.then === 'function') {
@@ -341,9 +398,6 @@ class AudioEngine {
     if (generation !== this.speechGeneration) return false;
     ensurePlaybackAudioSession();
 
-    // Primary path for speech MP3s: synchronous play() on a single reusable HTMLAudioElement.
-    // This routes through iOS/iPadOS media playback (audible even when the mute switch is on)
-    // and keeps the gesture unlock valid across sequential English -> Chinese clips.
     if (url) {
       const htmlOk = await this.playWithSharedAudio(url, generation);
       if (htmlOk || generation !== this.speechGeneration) {
@@ -363,38 +417,41 @@ class AudioEngine {
     return false;
   }
 
-  private async waitInterruptible(ms: number, generation: number): Promise<boolean> {
-    if (generation !== this.speechGeneration) return false;
-    return await new Promise<boolean>((resolve) => {
-      let settled = false;
-      let timerId: ReturnType<typeof setTimeout> | undefined;
-      const finish = (completed: boolean) => {
-        if (settled) return;
-        settled = true;
-        if (timerId !== undefined) {
-          globalThis.clearTimeout(timerId);
-        }
-        if (this.activeSpeechCancel === cancel) {
-          this.activeSpeechCancel = null;
-        }
-        resolve(completed);
-      };
-      const cancel = () => finish(false);
-      this.activeSpeechCancel = cancel;
-      timerId = globalThis.setTimeout(() => finish(generation === this.speechGeneration), ms);
+  private async playBilingualClips(
+    enUrl: string,
+    enText: string,
+    zhText: string,
+    resolvedZhUrl: string | null,
+    generation: number,
+  ): Promise<void> {
+    if (resolvedZhUrl) {
+      void this.ensureObjectUrl(resolvedZhUrl);
+    }
+
+    const enOk = await this.playSingleClip(enUrl, enText, 'en-US', generation);
+    if (!enOk || generation !== this.speechGeneration) return;
+
+    await this.playSingleClip(resolvedZhUrl, zhText, 'zh-CN', generation);
+  }
+
+  private trackSpeech(run: () => Promise<void>): Promise<void> {
+    const task = run();
+    this.activeSpeechPromise = task;
+    return task;
+  }
+
+  playVoiceUrl(url: string, fallbackText?: string): Promise<void> {
+    this.stopCurrentSpeech();
+    const generation = this.speechGeneration;
+    return this.trackSpeech(async () => {
+      await this.playSingleClip(url, fallbackText, 'en-US', generation);
     });
   }
 
-  async playVoiceUrl(url: string, fallbackText?: string): Promise<void> {
-    this.stopCurrentSpeech();
-    const generation = this.speechGeneration;
-    await this.playSingleClip(url, fallbackText, 'en-US', generation);
-  }
-
   /**
-   * Play English word pronunciation followed by its Chinese meaning after a short pause.
+   * Play English word pronunciation immediately followed by its Chinese meaning.
    */
-  async playBilingualVoice(
+  playBilingualVoice(
     enUrl: string,
     enText: string,
     zhText: string,
@@ -404,17 +461,59 @@ class AudioEngine {
     const generation = this.speechGeneration;
     const resolvedZhUrl = zhUrl === undefined ? deriveZhAudioUrl(enUrl) : zhUrl;
 
-    const enOk = await this.playSingleClip(enUrl, enText, 'en-US', generation);
-    if (!enOk || generation !== this.speechGeneration) return;
-
-    const gapOk = await this.waitInterruptible(BILINGUAL_GAP_MS, generation);
-    if (!gapOk || generation !== this.speechGeneration) return;
-
-    await this.playSingleClip(resolvedZhUrl, zhText, 'zh-CN', generation);
+    return this.trackSpeech(() =>
+      this.playBilingualClips(enUrl, enText, zhText, resolvedZhUrl, generation),
+    );
   }
 
-  async playPhrase(key: PhraseKey): Promise<void> {
-    await this.playVoiceUrl(PHRASE_URLS[key]);
+  /**
+   * Play a praise/prompt phrase and wait until it finishes before speaking the word in English and Chinese.
+   */
+  playPhraseThenBilingual(
+    key: PhraseKey,
+    enUrl: string,
+    enText: string,
+    zhText: string,
+    zhUrl?: string | null,
+  ): Promise<void> {
+    this.stopCurrentSpeech();
+    const generation = this.speechGeneration;
+    const resolvedZhUrl = zhUrl === undefined ? deriveZhAudioUrl(enUrl) : zhUrl;
+
+    void this.ensureObjectUrl(enUrl);
+    if (resolvedZhUrl) {
+      void this.ensureObjectUrl(resolvedZhUrl);
+    }
+
+    return this.trackSpeech(async () => {
+      const phraseOk = await this.playSingleClip(
+        PHRASE_URLS[key],
+        PHRASE_TEXTS[key],
+        'en-US',
+        generation,
+      );
+      if (!phraseOk || generation !== this.speechGeneration) return;
+      await this.playBilingualClips(enUrl, enText, zhText, resolvedZhUrl, generation);
+    });
+  }
+
+  /**
+   * Play a phrase after the current word speech finishes, unless interrupted by a newer tap.
+   */
+  playPhraseAfterCurrent(key: PhraseKey): Promise<void> {
+    const targetGeneration = this.speechGeneration;
+    const pending = this.activeSpeechPromise;
+    return pending.then(() => {
+      if (targetGeneration !== this.speechGeneration) return;
+      const nextGeneration = this.speechGeneration;
+      return this.trackSpeech(async () => {
+        await this.playSingleClip(PHRASE_URLS[key], PHRASE_TEXTS[key], 'en-US', nextGeneration);
+      });
+    });
+  }
+
+  playPhrase(key: PhraseKey): Promise<void> {
+    return this.playVoiceUrl(PHRASE_URLS[key], PHRASE_TEXTS[key]);
   }
 
   playFlipSfx(enabled: boolean): void {
