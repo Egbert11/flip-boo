@@ -1,7 +1,14 @@
 @import "tailwindcss";
 
 @layer base {
-  html,
+  html {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    overscroll-behavior-y: contain;
+  }
+
   body,
   #root {
     min-height: 100%;
@@ -9,8 +16,6 @@
     width: 100%;
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
-    overscroll-behavior-y: contain;
     touch-action: manipulation;
     -webkit-user-select: none;
     user-select: none;
