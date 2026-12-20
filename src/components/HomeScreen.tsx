@@ -120,7 +120,7 @@ export function HomeScreen({
     null;
 
   return (
-    <div className="safe-pad h-full w-full flex flex-col max-w-5xl mx-auto">
+    <div className="safe-pad min-h-dvh w-full flex flex-col max-w-5xl mx-auto">
       {/* Header */}
       <header className="flex items-center justify-between gap-2 sm:gap-3 py-1.5 shrink-0">
         <button
@@ -242,8 +242,8 @@ export function HomeScreen({
             })}
           </section>
 
-          {/* Pre-K 12 Themes Scrollable Grid */}
-          <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain py-2 pr-1">
+          {/* Pre-K 12 Themes Grid */}
+          <main className="flex-1 py-2">
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 pb-4">
               {PREK_THEMES.map((theme) => {
                 const themeCollected = theme.words.filter((w) => collectedSet.has(w.id)).length;
@@ -283,7 +283,7 @@ export function HomeScreen({
         </>
       ) : (
         /* K12 Grade & Unit Browser */
-        <main className="flex-1 min-h-0 flex flex-col py-2 gap-3">
+        <main className="flex-1 flex flex-col py-2 gap-3">
           {catalogError ? (
             <div className="rounded-3xl bg-rose-50 border-2 border-rose-200 p-6 text-center text-rose-600 font-bold">
               {catalogError}
@@ -339,7 +339,7 @@ export function HomeScreen({
               </div>
 
               {/* Units List */}
-              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-3 pr-1 pb-4">
+              <div className="space-y-3 pb-4">
                 {activeGrade?.units.map((unit) => {
                   const isDone = completedSet.has(unit.id);
                   return (

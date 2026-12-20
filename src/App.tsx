@@ -209,7 +209,11 @@ export default function App() {
   };
 
   return (
-    <div className="h-full w-full overflow-hidden">
+    <div
+      className={
+        screen.name === 'home' ? 'min-h-dvh w-full' : 'h-dvh w-full overflow-hidden'
+      }
+    >
       {screen.name === 'home' && (
         <HomeScreen
           selectedStage={progress.selectedStage}
